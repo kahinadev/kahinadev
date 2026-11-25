@@ -34,7 +34,7 @@
             transition: flex-grow $accordion-speed $accordion-animation;
 
             &.is-active {
-                flex-grow: 0.4;
+                flex-grow: 0.5;
             }
         }
     }
