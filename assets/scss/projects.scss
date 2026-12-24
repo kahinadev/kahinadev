@@ -1,0 +1,239 @@
+// ===============================================
+// PROJECTS
+// The section stays fixed, the scroll slides the cards sideways.
+// Mouse and finger can also drag them.
+// ===============================================
+
+.ka-projects {
+    --cut: 26px;
+    // 600 x 600, smaller only when the screen is not tall enough
+    --card: min(600px, 78vw, calc(calc(86 * var(--svh, 1svh)) - 226px - 65px * var(--text-scale, 1)));
+    --side: clamp(16px, 8vw, 150px);
+
+    position: relative;
+    z-index: 2;
+
+    &__screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: calc(100 * var(--svh, 1svh));
+        padding: 88px 0 20px; // the bottom stays free for the system button
+        overflow: hidden;
+        overflow: clip;
+    }
+
+    &.is-fixed &__screen {
+        position: sticky;
+        top: 0;
+        height: calc(100 * var(--svh, 1svh));
+        cursor: grab;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    &__screen.is-dragging { cursor: grabbing; }
+
+    &__title {
+        margin: 0;
+        font-size: min(7vw, calc(9.4 * var(--svh, 1svh)), 96px);
+        line-height: 1;
+
+        span { white-space: nowrap; }
+    }
+
+    // Same subtitle as the services
+    &__intro.subtitle { margin: 8px 0 0; font-size: min(18px * var(--text-scale, 1), 5.4vw); }
+
+    &__track {
+        align-self: flex-start;
+        display: flex;
+        gap: clamp(20px, 4vw, 72px);
+        width: max-content;
+        margin: clamp(26px, calc(4.6 * var(--svh, 1svh)), 48px) 0 0;
+        padding: 0 var(--side);
+        list-style: none;
+    }
+
+    &__item { flex: none; width: var(--card); }
+
+    &__card { display: block; outline: 0; -webkit-tap-highlight-color: transparent; }
+    .is-dragging &__card { cursor: grabbing; }
+
+    &__frame { position: relative; aspect-ratio: 1; }
+
+    &__picture {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+
+        // Wider than its frame: it slides slower than the card
+        img {
+            position: absolute;
+            top: 0;
+            left: -8%;
+            width: 116%;
+            max-width: none;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__outline {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        fill: none;
+        stroke: var(--border);
+        stroke-width: 1px;
+        pointer-events: none;
+    }
+
+    // Keyboard only: shows which card is selected
+    &__card:focus-visible &__outline { stroke: var(--primary); stroke-width: 3px; }
+
+    // Last card: no picture, an invitation to write
+    &__next {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        text-align: center;
+        background: var(--bg, var(--background));
+        clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+
+        .subtitle { margin: clamp(10px, 3cqw, 16px) 0 clamp(18px, 6cqw, 32px); font-size: min(18px * var(--text-scale, 1), 6cqw); }
+    }
+
+    &__frame--next { container-type: inline-size; }
+    &__frame--next &__outline { z-index: 1; }
+
+    &__question {
+        margin: 0;
+        font-size: 14cqw;
+        line-height: 1;
+
+        span { display: block; white-space: nowrap; color: var(--primary); }
+    }
+
+    // Same label as the status of the hero
+    &__state {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        padding: 9px 14px;
+        background: color-mix(in srgb, var(--bg, var(--background)) 88%, transparent);
+        font-size: calc(12px * var(--text-scale, 1));
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+
+        &::before { content: ""; width: 8px; height: 8px; background: var(--accent); }
+    }
+
+    &__infos {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        margin-top: 14px;
+    }
+
+    &__name {
+        margin: 0;
+        font: 900 calc(clamp(28px, 2.15vw, 38px) * var(--text-scale, 1))/1.05 "Iceberg", sans-serif;
+        text-transform: uppercase;
+        transition: color 300ms;
+    }
+
+    &__card:hover &__name { color: var(--primary); }
+
+    // Same tags as the services
+    &__service.tag { flex: none; font-size: calc(12px * var(--text-scale, 1)); line-height: 1.3; }
+
+    // Every project: follows the cards, always at the same distance
+    &__all { margin: clamp(36px, calc(5 * var(--svh, 1svh)), 56px) 0 0; text-align: center; }
+
+    // Small laptops: name and service stay on one line
+    @media (min-width: 768px) and (max-width: 1279px) {
+        &__infos { flex-wrap: wrap; }
+        &__name { font-size: calc(26px * var(--text-scale, 1)); overflow-wrap: normal; }
+        &__service.tag { padding: 7px 11px; font-size: calc(11px * var(--text-scale, 1)); }
+    }
+
+    // Tablets: comes closer to the services, and the button closer to the cards
+    @media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+        margin-top: -18svh;
+
+        &__screen { padding-bottom: 100px; }
+        &__all { position: absolute; left: 0; right: 0; bottom: calc(8.5 * var(--svh, 1svh)); margin: 0; pointer-events: none; a { pointer-events: auto; } }
+    }
+
+    @media (max-width: 767px) {
+        --cut: 20px;
+        // First and last cards both stop in the middle of the screen
+        --card: min(82vw, calc(calc(100 * var(--svh, 1svh)) - 300px - 86px * var(--text-scale, 1)));
+        --side: calc((100vw - var(--card)) / 2);
+
+        // The button sits under the cards, next to the system button
+        &__screen { padding: 100px 0 88px; }
+
+        &__all {
+            position: absolute;
+            right: 16px;
+            bottom: 1rem;
+            margin: 0;
+
+            .ka-button.edge { width: calc(104px * var(--text-scale, 1) + 24px); padding: 0 12px; line-height: 1.15; text-wrap: balance; }
+        }
+
+        // Tall phones: there is room for it right under the cards
+        @media (min-height: 780px) {
+            &__all { position: static; margin-top: 36px; .ka-button.edge { width: auto; padding: 0 22px; } }
+        }
+        &__title { font-size: min(10.4vw, calc(9 * var(--svh, 1svh))); }
+        &__infos { flex-direction: column; align-items: flex-start; }
+    }
+}
+
+// The fixed title sits right under the header: no fade needed there
+.has-fixed-projects header::before { opacity: 0 !important; }
+
+// Effects off: a simple grid, everything visible
+.calm, [data-effects="off"] {
+    .ka-projects {
+        height: auto !important;
+        margin-top: 0;
+        padding-bottom: 0;
+
+        &__screen { min-height: 0; padding: 100px clamp(16px, 5vw, 90px) 90px; }
+
+        &__track {
+            align-self: stretch;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+            width: auto;
+            padding: 0;
+            transform: none !important;
+        }
+
+        &__item { width: auto; transform: none !important; }
+        &__infos { flex-direction: column; align-items: flex-start; }
+        &__picture img { left: 0; width: 100%; transform: none !important; }
+        &__all { position: static; margin-top: 64px; .ka-button.edge { width: auto; padding: 0 22px; } }
+    }
+}

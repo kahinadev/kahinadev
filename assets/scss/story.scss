@@ -1,0 +1,674 @@
+// ===============================================
+// STORY PAGE
+// The character lives in the page: with the scroll she changes side,
+// and the text takes the room she leaves.
+// ===============================================
+
+// Words are larger on phones and tablets only. A narrow window on a computer keeps the normal sizes.
+.ka-opening, .ka-skills, .ka-chapter, .ka-finale {
+    --chip: clamp(12px, 2vw, 16px);
+    --hint: 4.1vw;
+    --skills-title: 7.4vw;
+    --skills-hint: 4.1vw;
+    --room: 84px;
+
+    @media (hover: none) and (pointer: coarse) {
+        --chip: clamp(14px, 2.1vw, 18px);
+        --hint: 4.6vw;
+        --skills-title: 8.3vw;
+        --skills-hint: 4.25vw;
+        --room: 108px;
+    }
+}
+
+// ---------- Opening: on her bench, between the two words of the title ----------
+
+.ka-opening {
+    --move: 0;   // 0 = in the middle, 1 = on her side
+    --figure: min(calc(86 * var(--svh, 1svh)) - 76px, 64vw); // keeps some air under the header
+    --word: min(8.2vw, calc(14 * var(--svh, 1svh)), 150px);
+    --line: calc(calc(100 * var(--svh, 1svh)) - 28px - var(--figure) * 0.633 - var(--word) / 2); // the title crosses her at the shoulders
+    --side: clamp(16px, 8vw, 150px);
+
+    position: relative;
+    z-index: 1;
+    height: 440vh;
+    height: calc(440 * var(--svh, 1svh)); // the last 100 are for the change of pose
+
+    &__screen {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: calc(100 * var(--svh, 1svh));
+        overflow: hidden;
+        overflow: clip;
+    }
+
+    &__figure {
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        height: var(--figure);
+        aspect-ratio: 1024 / 1536;
+        pointer-events: none;
+        transform: translateX(calc(-50% + var(--move) * 24vw));
+
+        img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
+        &.is-ready img { opacity: 0; }
+    }
+
+    // Violet on one side, orange on the other, and a soft floor under the bench
+    &__light {
+        position: absolute;
+        inset: -6% -60% -3%;
+        background:
+            radial-gradient(36% 5% at 50% 96%, color-mix(in srgb, var(--primary) 34%, transparent), transparent),
+            radial-gradient(34% 40% at 36% 42%, color-mix(in srgb, var(--primary) 26%, transparent), color-mix(in srgb, var(--primary) 8%, transparent) 55%, transparent),
+            radial-gradient(34% 40% at 64% 46%, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 7%, transparent) 55%, transparent);
+    }
+
+    &__head {
+        --gone: clamp(0, var(--move) * 2.2, 1);
+
+        position: absolute;
+        inset: 0;
+        opacity: calc(1 - var(--gone));
+    }
+
+    &__title {
+        position: absolute;
+        top: var(--line);
+        left: 0;
+        right: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: calc(var(--figure) * 0.37); // her shoulders
+        font-size: var(--word);
+        line-height: 1;
+        white-space: nowrap;
+
+        span:first-child { justify-self: end; transform: translateX(calc(var(--move) * -16vw)); }
+        span:last-child { transform: translateX(calc(var(--move) * 16vw)); }
+    }
+
+    &__hint {
+        position: absolute;
+        top: calc(var(--line) + var(--word) + 14px);
+        left: calc(50% + var(--figure) * 0.185 + 0.8vw);
+        margin: 0;
+        color: var(--accent);
+        font-size: calc(18px * var(--text-scale, 1));
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    &__text {
+        position: absolute;
+        top: 50%;
+        left: var(--side);
+        width: min(43vw, 34rem);
+        margin: 0;
+        font-size: min(18px * var(--text-scale, 1), max(18px, calc(2.9 * var(--svh, 1svh)))); // same size as on the home page, on every screen
+        font-weight: 600;
+        line-height: 1.5;
+        letter-spacing: 0;
+        transform: translateY(-50%);
+
+        span { opacity: 0; }
+        .is-key { color: var(--primary); }
+    }
+
+    // Phones and tablets: words above, character below. She stays in the middle.
+    @media (max-width: 1023px), (orientation: portrait) {
+        --figure: min(calc(100 * var(--svh, 1svh)) - clamp(350px, calc(38 * var(--svh, 1svh)), 460px), 132vw);
+        --middle: calc((80px + calc(100 * var(--svh, 1svh)) - 76px - var(--figure)) / 2); // halfway between the header and her hair
+
+        &__figure { bottom: 76px; transform: translateX(-50%); }
+
+        &__head { inset: var(--middle) clamp(32px, 9vw, 80px) auto; translate: 0 -50%; display: grid; justify-items: center; gap: 12px; text-align: center; }
+
+        &__title {
+            position: static;
+            display: block;
+            font-size: min(10.4vw, calc(10 * var(--svh, 1svh)), 100px);
+
+            span:first-child { display: inline-block; }
+            span:last-child { display: inline-block; }
+        }
+
+        &__hint { position: static; font-size: min(18px * var(--text-scale, 1), var(--hint)); }
+
+        &__text {
+            top: var(--middle);
+            left: 50%;
+            width: min(100% - 2 * clamp(32px, 9vw, 80px), 620px);
+            text-align: center;
+            transform: translate(-50%, -50%);
+        }
+    }
+}
+
+// Effects off: a normal section, everything readable at once
+.calm .ka-opening {
+    --move: 0 !important;
+
+    height: auto !important;
+
+    .ka-opening__screen { position: relative; height: auto; padding-bottom: 64px; }
+    .ka-opening__head { position: relative; height: calc(100 * var(--svh, 1svh)); }
+    .ka-opening__figure { top: calc(calc(100 * var(--svh, 1svh)) - 28px - var(--figure)); bottom: auto; }
+    .ka-opening__text { position: relative; top: auto; left: auto; width: min(100% - 64px, 760px); margin: 0 auto; text-align: center; transform: none; }
+    .ka-opening__text span { opacity: 1 !important; }
+
+    @media (max-width: 1023px), (orientation: portrait) {
+        .ka-opening__head { inset: auto; translate: none; height: auto; padding: 104px 16px 24px; }
+        .ka-opening__figure { position: relative; top: auto; margin-bottom: 32px; }
+    }
+}
+
+
+// ---------- Skills: she slides out with her bench, and slides back in with the panel ----------
+
+.ka-skills {
+    --in: 0;   // 0 = out of the screen, 1 = in place
+    --side: clamp(16px, 8vw, 150px);
+    --figure: min(calc(98 * var(--svh, 1svh)) - 108px, 72vw);
+    --low: calc(var(--figure) * -0.045);
+    --tag: clamp(12px, 0.95vw, 16px);
+
+    position: relative;
+    z-index: 2;
+    height: 710vh;
+    height: calc(710 * var(--svh, 1svh)); // the last 100 are for the next chapter
+    margin-top: -200vh;
+    margin-top: -200svh;
+    pointer-events: none;
+
+    &__screen { --out: 0; position: sticky; top: 0; height: 100vh; height: calc(100 * var(--svh, 1svh)); overflow: hidden; overflow: clip; }
+
+    &__wipe { position: absolute; inset: 0; }
+
+    &__content {
+        position: absolute;
+        top: calc(50% + 24px);
+        left: var(--side);
+        width: min(47vw, 860px);
+        opacity: calc(var(--in) * (1 - var(--out)));
+        translate: calc(var(--out) * -16vw) 0;
+        transform: translateY(-50%);
+    }
+
+    &__title {
+        margin: 0;
+        font-size: min(6.3vw, calc(11.4 * var(--svh, 1svh)), 112px);
+        line-height: 1;
+
+        // The two words come together, like "Sans masque" moved apart
+        translate: calc((1 - var(--in)) * -12vw) 0;
+
+        span { display: block; white-space: nowrap; translate: calc((1 - var(--in)) * 24vw) 0; }
+    }
+
+    &__hint, &__groups { translate: calc((1 - var(--in)) * -8vw) 0; }
+
+    &__hint {
+        margin: clamp(10px, calc(1.8 * var(--svh, 1svh)), 18px) 0 clamp(20px, calc(4 * var(--svh, 1svh)), 40px);
+        color: var(--accent);
+        font-size: calc(18px * var(--text-scale, 1));
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    &__groups { display: grid; gap: clamp(10px, calc(2 * var(--svh, 1svh)), 24px); }
+
+    &__group { display: grid; grid-template-columns: calc(130px * var(--text-scale, 1)) minmax(0, 1fr); align-items: center; gap: 16px; }
+
+    &__job {
+        margin: 0;
+        font: 700 min(16px * var(--text-scale, 1), max(14px, calc(2.4 * var(--svh, 1svh))))/1.25 "Exo 2", sans-serif;
+        letter-spacing: 0.9px;
+        text-transform: uppercase;
+        opacity: 0.35;
+        transition: opacity 400ms;
+
+        .is-on > & { opacity: 1; }
+    }
+
+    &__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+    &__tag.tag {
+        padding: 0.6em 1.1em;
+        font-size: min(var(--tag) * var(--text-scale, 1), max(12px, calc(2.1 * var(--svh, 1svh))));
+        line-height: 1.4;
+        color: color-mix(in srgb, var(--text) 40%, transparent);
+        border-color: color-mix(in srgb, var(--text) 20%, transparent);
+        pointer-events: auto;
+        transition: color 300ms, border-color 300ms, background 300ms;
+
+        &.is-lit { color: var(--text); border-color: var(--primary); background: color-mix(in srgb, var(--primary) 14%, transparent); }
+        &.is-now { color: var(--bg); background: var(--primary); }
+    }
+
+    // She stands where she was sitting
+    &__figure {
+        position: absolute;
+        bottom: var(--low);
+        left: 50%;
+        height: var(--figure);
+        aspect-ratio: 919 / 1370;
+        opacity: calc(min(var(--in) * 1.6, 1) * (1 - var(--out)));
+        translate: calc((1 - var(--in) + var(--out)) * 42vw) 0;
+        transform: translateX(calc(-50% + 24vw));
+    }
+
+    &__light {
+        position: absolute;
+        inset: -4% -40%;
+        background:
+            radial-gradient(34% 40% at 34% 46%, color-mix(in srgb, var(--primary) 26%, transparent), color-mix(in srgb, var(--primary) 8%, transparent) 55%, transparent),
+            radial-gradient(34% 40% at 66% 50%, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 7%, transparent) 55%, transparent);
+    }
+
+    &__scene {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 100%;
+        animation: ka-story-breath 5s ease-in-out infinite;
+        mask-image: linear-gradient(#000 90%, transparent 96%);
+
+        img { display: block; width: 100%; height: 100%; user-select: none; }
+    }
+
+    // The glass of the panel, measured on the picture. Always dark, in both themes.
+    &__panel {
+        position: absolute;
+        inset: 66.50% 18.50% 15.15% 18.99%;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        justify-items: center;
+        align-items: center;
+        padding: 3.4% 12% 3.2%;
+        color: #F0EEFF;
+        background: linear-gradient(90deg, transparent, rgba(10, 6, 20, 0.78) 14%, rgba(10, 6, 20, 0.78) 84%, transparent);
+        clip-path: polygon(11% 0, 100% 0, 100% 84%, 82% 100%, 0 100%, 0 17%);
+        container-type: inline-size;
+    }
+
+    &__area { white-space: nowrap; color: #F18D74; font-size: max(5cqw, 10px); font-weight: 700; line-height: 1.2; letter-spacing: 1px; text-transform: uppercase; }
+
+    &__now {
+        font: 900 calc(var(--fit, 14) * 1cqw)/1 Iceberg, sans-serif;
+        letter-spacing: normal;
+        text-transform: uppercase;
+        white-space: nowrap;
+        text-shadow: 0 0 0.5em rgba(191, 131, 252, 0.8);
+    }
+
+    &__meter {
+        display: flex;
+        gap: 2px;
+        width: 62cqw;
+        height: max(1.6cqw, 3px);
+
+        i { flex: 1; background: rgba(240, 238, 255, 0.24); transition: background 300ms; }
+        i.is-lit { background: #BF83FC; }
+    }
+
+    // Short screens: the title fits on one line
+    @media (min-width: 1024px) and (max-height: 760px) {
+        &__title { font-size: 4.3vw; span { display: inline-block; } }
+        &__hint { margin-bottom: 18px; font-size: min(18px * var(--text-scale, 1), calc(2.8 * var(--svh, 1svh))); }
+        &__groups { gap: 9px; }
+        &__tags { gap: 6px; }
+        &__tag.tag { padding: 0.5em 1em; font-size: min(var(--tag) * var(--text-scale, 1), max(12px, calc(1.85 * var(--svh, 1svh)))); }
+    }
+
+    // Phones and tablets: words above, she holds the panel below, one job at a time
+    @media (max-width: 1023px), (orientation: portrait) {
+        --side: clamp(32px, 9vw, 80px);
+        --top: clamp(118px, calc(17.5 * var(--svh, 1svh)), 180px); // clear space under the header
+        --figure: min(calc(100 * var(--svh, 1svh)) - var(--top) - 126px - var(--room) * var(--text-scale, 1), 150vw);
+        --low: max(var(--figure) * -0.045, 78px - var(--figure) * 0.145); // the panel stays above the system button
+
+        &__content { top: var(--top); right: var(--side); width: auto; transform: none; text-align: center; }
+        &__title { font-size: min(var(--skills-title), calc(7 * var(--svh, 1svh)), 72px); white-space: nowrap; span { display: inline-block; } }
+        &__hint { margin: 8px 0 clamp(12px, calc(2.4 * var(--svh, 1svh)), 26px); font-size: min(18px * var(--text-scale, 1), var(--skills-hint)); }
+
+        &__group { grid-area: 1 / 1; display: block; opacity: 0; transition: opacity 350ms; &.is-now { opacity: 1; } }
+        &__job { display: none; }
+        &__tags { justify-content: center; }
+        &__tag.tag { padding: 0.45em 0.9em; font-size: min(var(--chip) * var(--text-scale, 1), max(12.5px, calc(1.9 * var(--svh, 1svh)))); }
+
+        &__figure { transform: translateX(-50%); }
+    }
+}
+
+// The opening leaves the way it moved: the words to the left, she to the right
+.ka-opening__screen {
+    --out: 0;
+
+    .ka-opening__text { opacity: calc(1 - var(--out)); translate: calc(var(--out) * -16vw) 0; }
+    .ka-opening__figure { opacity: calc(1 - var(--out)); translate: calc(var(--out) * 42vw) 0; }
+}
+
+@keyframes ka-story-breath { 50% { transform: scale(1.008); } }
+
+.calm .ka-skills {
+    height: auto;
+    margin-top: 0;
+
+    .ka-skills__screen { position: relative; }
+    --in: 1 !important;
+    .ka-skills__scene { animation: none; }
+    .ka-skills__group, .ka-skills__job { opacity: 1; }
+    * { transition: none; }
+
+    // Everything at once, so the section grows
+    @media (max-width: 1023px), (orientation: portrait) {
+        .ka-skills__screen { height: auto; }
+        .ka-skills__wipe { position: relative; }
+        .ka-skills__content { position: relative; inset: auto; padding: 40px var(--side) 0; }
+        .ka-skills__group { grid-area: auto; }
+        .ka-skills__job { display: block; }
+        .ka-skills__figure { position: relative; bottom: auto; margin-top: 24px; }
+    }
+}
+.calm :is(.ka-opening__screen, .ka-skills__screen, .ka-chapter__screen) { --out: 0 !important; }
+
+
+// ---------- Chapters: one step of the story per screen, words on the left, she looks at them ----------
+
+.ka-chapter {
+    --in: 0;
+    --side: clamp(16px, 8vw, 150px);
+    --figure: calc(calc(86 * var(--svh, 1svh)) - 76px);
+
+    position: relative;
+    z-index: 3;
+    height: calc(500 * var(--svh, 1svh)); // the real height is set in chapters.js, from the number of steps
+    margin-top: -200vh;
+    margin-top: -200svh;
+    pointer-events: none;
+
+    &__screen { --out: 0; position: sticky; top: 0; height: 100vh; height: calc(100 * var(--svh, 1svh)); overflow: hidden; overflow: clip; }
+
+    &__content {
+        position: absolute;
+        top: calc(50% + 24px);
+        left: var(--side);
+        width: min(47vw, 860px);
+        opacity: calc(var(--in) * (1 - var(--out)));
+        translate: calc(var(--out) * -16vw) 0;
+        transform: translateY(-50%);
+    }
+
+    &__title {
+        margin: 0;
+        font-size: min(6.3vw, calc(11.4 * var(--svh, 1svh)), 112px);
+        line-height: 1;
+        translate: calc((1 - var(--in)) * -12vw) 0;
+
+        span { display: block; white-space: nowrap; translate: calc((1 - var(--in)) * 24vw) 0; }
+    }
+
+    &__hint, &__steps { translate: calc((1 - var(--in)) * -8vw) 0; }
+
+    &__hint {
+        margin: clamp(10px, calc(1.8 * var(--svh, 1svh)), 18px) 0 clamp(18px, calc(3.4 * var(--svh, 1svh)), 34px);
+        color: var(--accent);
+        font-size: min(18px * var(--text-scale, 1), calc(3 * var(--svh, 1svh)));
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    // The paragraphs share the same place, one after the other. --show and --rise come from chapters.js
+    &__steps { display: grid; max-width: 34rem; }
+
+    &__card.edge {
+        --cut: 12px;
+
+        margin: clamp(16px, calc(3 * var(--svh, 1svh)), 30px) 0 0;
+        padding: 6px 18px;
+        font-size: min(15px * var(--text-scale, 1), max(14px, calc(2.3 * var(--svh, 1svh))));
+
+        div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: clamp(7px, calc(1.2 * var(--svh, 1svh)), 11px) 0; opacity: var(--lit, 0.2); }
+        div + div { border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
+        dt { flex: none; font-size: 0.86em; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+        dd { margin: 0; color: var(--primary); font-weight: 700; line-height: 1.35; text-align: right; }
+    }
+
+    &__text {
+        grid-area: 1 / 1;
+        opacity: var(--show, 0);
+        translate: 0 var(--rise, 0);
+        max-width: 34rem;
+        margin: 0;
+        font-size: min(18px * var(--text-scale, 1), max(18px, calc(2.9 * var(--svh, 1svh))));
+        font-weight: 600;
+        line-height: 1.5;
+        letter-spacing: 0;
+
+        .is-key { color: var(--primary); }
+    }
+
+    &__figure {
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        height: var(--figure);
+        aspect-ratio: var(--ratio);
+        opacity: calc(min(var(--in) * 1.6, 1) * (1 - var(--out)));
+        translate: calc((1 - var(--in) + var(--out)) * 42vw) 0;
+        transform: translateX(calc(-50% + 24vw));
+    }
+
+    &__light {
+        position: absolute;
+        top: -6%;
+        bottom: -3%;
+        left: 50%;
+        width: calc(var(--figure) * 1.45);
+        transform: translateX(-50%);
+        background:
+            radial-gradient(24% 5% at 50% 96%, color-mix(in srgb, var(--primary) 34%, transparent), transparent),
+            radial-gradient(34% 40% at 36% 42%, color-mix(in srgb, var(--primary) 26%, transparent), color-mix(in srgb, var(--primary) 8%, transparent) 55%, transparent),
+            radial-gradient(34% 40% at 64% 46%, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 7%, transparent) 55%, transparent);
+    }
+
+    &__scene {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 100%;
+        animation: ka-story-breath 5s ease-in-out infinite;
+
+        img { display: block; width: 100%; height: 100%; user-select: none; }
+    }
+
+    // Phones and tablets: words above, she looks up at them. Closer, so her face stays readable.
+    @media (max-width: 1023px), (orientation: portrait) {
+        --side: clamp(32px, 9vw, 80px);
+        --top: clamp(118px, calc(17.5 * var(--svh, 1svh)), 180px);
+        --seen: calc(calc(100 * var(--svh, 1svh)) - var(--words, 340px) - clamp(20px, calc(3.4 * var(--svh, 1svh)), 40px)); // height left under the words, measured in chapters.js
+        --figure: calc(var(--seen) * 1.4);
+
+        &__content { top: var(--top); right: var(--side); width: auto; transform: none; text-align: center; }
+        &__title { font-size: min(var(--skills-title), calc(7 * var(--svh, 1svh)), 72px); white-space: nowrap; span { display: inline-block; } }
+        &__hint { margin: 8px 0 clamp(10px, calc(2 * var(--svh, 1svh)), 24px); font-size: min(18px * var(--text-scale, 1), var(--skills-hint)); }
+        &__text { margin: 0 auto; line-height: 1.4; }
+
+        // The card is the third step, in the same place
+        &__steps { margin: 0 auto; align-items: start; }
+        &__card.edge { grid-area: 1 / 1; margin: 0; opacity: var(--show, 0); translate: 0 var(--rise, 0); }
+
+        &__figure { bottom: calc(var(--seen) - var(--figure)); transform: translateX(-50%); }
+        &__scene { mask-image: linear-gradient(#000 60%, transparent 70%); }
+    }
+}
+
+// Sitting poses: wider than tall, always seen whole
+.ka-chapter--whole {
+    --figure: min(calc(74 * var(--svh, 1svh)) - 40px, 47vw);
+
+    .ka-chapter__figure { bottom: calc(7 * var(--svh, 1svh)); }
+
+    @media (max-width: 1023px), (orientation: portrait) {
+        --figure: min(var(--seen) - 76px, 112vw - 60px);
+
+        .ka-chapter__figure { bottom: calc(76px + (var(--seen) - 76px - var(--figure)) / 2); }
+        .ka-chapter__scene { mask-image: none; }
+    }
+}
+
+// Pictures lit the other way round: orange on the left, violet on the right
+.ka-chapter--mirror .ka-chapter__light { transform: translateX(-50%) scaleX(-1); }
+
+.calm .ka-chapter {
+    --in: 1 !important;
+
+    height: auto !important;
+    margin-top: 0;
+
+    .ka-chapter__screen { position: relative; }
+    .ka-chapter__scene { animation: none; }
+    @media (max-width: 1023px), (orientation: portrait) {
+        --figure: min(calc(52 * var(--svh, 1svh)), 112vw - 60px);
+
+        .ka-chapter__screen { height: auto; padding-bottom: 64px; }
+        .ka-chapter__content { position: relative; top: auto; right: auto; left: auto; padding: 40px var(--side) 24px; }
+        .ka-chapter__figure { position: relative; bottom: auto; }
+        .ka-chapter__scene { mask-image: none; }
+    }
+
+    .ka-chapter__steps { gap: 18px; }
+    .ka-chapter__text, .ka-chapter__card { grid-area: auto; opacity: 1; translate: none; }
+    .ka-chapter__card div { opacity: 1; }
+    .ka-chapter__text span { opacity: 1 !important; }
+}
+
+
+// ---------- The end: back on her bench, between the two sentences ----------
+
+.ka-finale {
+    --in: 0;
+    --figure: min(calc(calc(86 * var(--svh, 1svh)) - 76px), 64vw);
+
+    position: relative;
+    z-index: 4;
+    height: calc(290 * var(--svh, 1svh));
+    margin-top: -200svh;
+    pointer-events: none;
+
+    &__screen { position: sticky; top: 0; height: 100vh; height: calc(100 * var(--svh, 1svh)); overflow: hidden; overflow: clip; }
+
+    &__figure {
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        height: var(--figure);
+        aspect-ratio: 1024 / 1536;
+        opacity: min(var(--in) * 1.6, 1);
+        translate: calc((1 - var(--in)) * 60vw) 0;
+        transform: translateX(-50%);
+    }
+
+    &__content {
+        position: absolute;
+        top: calc(21 * var(--svh, 1svh));
+        left: clamp(16px, 2.5vw, 40px);
+        right: clamp(16px, 2.5vw, 40px);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: calc(var(--figure) * 0.46); // her shoulders
+        opacity: var(--in);
+    }
+
+    &__title {
+        display: contents;
+        font-size: min(3.3vw, calc(6.4 * var(--svh, 1svh)), 62px);
+        line-height: 1.08;
+
+        span { max-width: 11.5em; text-wrap: balance; }
+        span:first-child { justify-self: end; color: var(--text); text-align: right; translate: calc((1 - var(--in)) * -16vw) 0; }
+        span:last-child { translate: calc((1 - var(--in)) * 16vw) 0; }
+    }
+
+    &__sign {
+        grid-column: 2;
+        display: grid;
+        justify-items: start;
+        gap: clamp(10px, calc(2.4 * var(--svh, 1svh)), 22px);
+        margin-top: clamp(12px, calc(3 * var(--svh, 1svh)), 30px);
+
+        .ka-button { pointer-events: none; opacity: 0; transition: opacity 500ms 2.5s; }
+        .is-signed & .ka-button { pointer-events: auto; opacity: 1; }
+    }
+
+    @media (max-width: 1023px), (orientation: portrait) {
+        --seen: calc(calc(100 * var(--svh, 1svh)) - var(--words, 400px) - 18px);
+        --figure: calc(var(--seen) * 1.3);
+
+        &__content {
+            top: clamp(112px, calc(16 * var(--svh, 1svh)), 170px);
+            left: clamp(32px, 9vw, 80px);
+            right: clamp(32px, 9vw, 80px);
+            display: block;
+            text-align: center;
+        }
+
+        &__title {
+            display: block;
+            font-size: min(6.9vw, calc(4.6 * var(--svh, 1svh)), 46px);
+            line-height: 1.12;
+
+            span { display: block; max-width: none; }
+            span:first-child { text-align: center; }
+        }
+
+        &__sign { justify-items: center; gap: clamp(8px, calc(1.6 * var(--svh, 1svh)), 18px); margin-top: clamp(8px, calc(1.8 * var(--svh, 1svh)), 22px); }
+
+        &__figure { bottom: calc(var(--seen) - var(--figure)); }
+        .ka-chapter__scene { mask-image: linear-gradient(#000 62%, transparent 75%); }
+    }
+}
+
+// Each letter hides behind its own line, which is drawn like a pen would do
+.ka-signature {
+    display: block;
+    width: min(23vw, calc(40 * var(--svh, 1svh)), 400px);
+    height: auto;
+    overflow: visible;
+    fill: var(--accent);
+
+    mask path {
+        fill: none;
+        stroke: #fff;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1 2;
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+
+    .is-signed & mask path { animation: ka-sign var(--for) linear var(--at) forwards; }
+
+    @media (max-width: 1023px), (orientation: portrait) { width: min(52vw, calc(25 * var(--svh, 1svh)), 320px); }
+}
+
+@keyframes ka-sign { from { stroke-dashoffset: 1; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+
+.calm .ka-finale {
+    --in: 1 !important;
+
+    height: auto;
+    margin-top: 0;
+
+    .ka-finale__screen { position: relative; }
+    .ka-chapter__scene { animation: none; }
+    .ka-button { opacity: 1; transition: none; pointer-events: auto; }
+    .ka-signature mask path { animation: none; stroke-dashoffset: 0; opacity: 1; }
+}
+
+.ka-chapter__scene.is-away, .ka-skills__scene.is-away { animation-play-state: paused; }

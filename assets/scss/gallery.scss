@@ -1,0 +1,160 @@
+// ===============================================
+// GALLERY
+// Every project, sorted by category. Two columns that do not move at the same speed.
+// ===============================================
+
+.ka-gallery {
+    --side: clamp(16px, 8vw, 150px);
+
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    min-height: calc(100 * var(--svh, 1svh));
+    padding: clamp(120px, calc(19 * var(--svh, 1svh)), 190px) var(--side) clamp(90px, calc(14 * var(--svh, 1svh)), 150px);
+
+    &__title { margin: 0; font-size: min(8.2vw, calc(17 * var(--svh, 1svh)), 150px); line-height: 1; text-align: center; span { color: var(--primary); } }
+    &__hint { margin: 14px 0 0; color: var(--accent); font-size: calc(18px * var(--text-scale, 1)); font-weight: 700; letter-spacing: 1px; text-align: center; text-transform: uppercase; }
+
+    // ---------- Categories ----------
+
+    &__filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: clamp(28px, calc(5 * var(--svh, 1svh)), 48px) 0 0; }
+
+    &__filter {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 10px 16px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text);
+        background: var(--bg);
+        font: 700 calc(14px * var(--text-scale, 1))/1.2 "Exo 2", sans-serif;
+        letter-spacing: 0.9px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: color 250ms, background 250ms, border-color 250ms;
+
+        b { color: var(--primary); font-weight: 900; font-variant-numeric: tabular-nums; transition: color 250ms; }
+        &:hover { border-color: var(--primary); }
+        &:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+        &[aria-pressed="true"] { color: var(--bg); background: var(--primary); border-color: var(--primary); b { color: inherit; } }
+    }
+
+    // ---------- Cards ----------
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(48px, calc(9 * var(--svh, 1svh)), 96px) clamp(28px, 6vw, 110px);
+        margin: clamp(48px, calc(9 * var(--svh, 1svh)), 90px) 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__item[hidden] { display: none; }
+    &__item.is-right { margin-top: clamp(50px, 9vw, 150px); }
+
+    &__card { display: block; color: inherit; text-decoration: none; outline: 0; will-change: transform; }
+
+    &__frame {
+        --cut: 30px;
+
+        position: relative;
+        aspect-ratio: 1;
+        overflow: hidden;
+        clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+
+        // Taller than its frame: it slides slower than the card
+        img { position: absolute; top: -7%; left: 0; width: 100%; height: 114%; object-fit: cover; }
+
+        // The outline
+        &::after {
+            --in: calc(var(--cut) + 0.6px);
+            --line: 1px;
+
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--border);
+            clip-path: polygon(evenodd,
+                var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut), var(--cut) 0,
+                var(--in) var(--line), calc(100% - var(--line)) var(--line), calc(100% - var(--line)) calc(100% - var(--in)), calc(100% - var(--in)) calc(100% - var(--line)), var(--line) calc(100% - var(--line)), var(--line) var(--in), var(--in) var(--line));
+        }
+    }
+
+    &__card:focus-visible &__frame::after { --line: 4px; --in: calc(var(--cut) + 1.8px); background: var(--primary); }
+
+    &__state {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        padding: 9px 14px;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        font-size: calc(12px * var(--text-scale, 1));
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+
+        &::before { content: ""; width: 8px; height: 8px; background: var(--accent); }
+    }
+
+    &__name { margin: 20px 0 12px; font: 900 calc(clamp(30px, 3.6vw, 60px) * var(--text-scale, 1))/1 Iceberg, sans-serif; text-transform: uppercase; transition: color 300ms; }
+    @media (hover: hover) { a.ka-gallery__card:hover &__name { color: var(--primary); } }
+
+    &__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; .tag { font-size: calc(12px * var(--text-scale, 1)); line-height: 1.3; } }
+
+    // A category without any project yet
+    &__empty {
+        margin: clamp(60px, calc(12 * var(--svh, 1svh)), 130px) auto 0;
+        text-align: center;
+
+        h2 { margin: 0 0 16px; font-size: min(7vw, 84px); line-height: 1; span { color: var(--primary); } }
+        p { max-width: 34rem; margin: 0 auto; font-size: calc(18px * var(--text-scale, 1)); font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+    }
+
+    // ---------- Arrival of a card ----------
+
+    &.is-moving &__item:not(.is-in) &__card { opacity: 0; }
+    &.is-moving &__item.is-in &__card { animation: ka-gallery-in 800ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+    @media (max-width: 767px) {
+        padding-top: 144px;
+
+        &__title { font-size: min(10vw, 56px); }
+        &__filters { gap: 8px; }
+        &__filter { padding: 10px 13px; font-size: calc(13px * var(--text-scale, 1)); letter-spacing: 0.6px; gap: 8px; }
+        &__list { grid-template-columns: minmax(0, 1fr); }
+        &__item.is-right { margin-top: 0; }
+        &__frame { --cut: 22px; }
+        &__empty h2 { font-size: 11vw; }
+    }
+}
+
+@keyframes ka-gallery-in { from { opacity: 0; translate: 0 70px; scale: 0.94; } }
+
+// Effects off: everything visible, nothing moves
+.calm .ka-gallery {
+    &__card, &__frame img { transform: none !important; }
+    &__item.is-right { margin-top: 0; }
+}
+
+// Keeps the header readable when pictures scroll under it
+header::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 130px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(var(--bg) 62%, transparent);
+    transition: opacity 300ms;
+}
+
+.has-scrolled-content header::before { opacity: 1; }

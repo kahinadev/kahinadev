@@ -1,0 +1,84 @@
+.ka-legal {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: calc(100 * var(--svh, 1svh));
+  padding: clamp(130px, calc(19 * var(--svh, 1svh)), 190px) clamp(16px, 8vw, 150px) clamp(80px, calc(12 * var(--svh, 1svh)), 130px);
+}
+.ka-legal__title {
+  margin: 0;
+  font-size: min(7.4vw, calc(16 * var(--svh, 1svh)), 132px);
+  line-height: 1;
+}
+.ka-legal__title span {
+  color: var(--primary);
+}
+.ka-legal__hint {
+  margin: 14px 0 0;
+  color: var(--accent);
+  font-size: calc(18px * var(--text-scale, 1));
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.ka-legal__part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 14px clamp(28px, 6vw, 110px);
+  padding: clamp(26px, calc(4.6 * var(--svh, 1svh)), 44px) 0;
+  border-top: 1px solid var(--border);
+}
+.ka-legal__part:first-of-type {
+  margin-top: clamp(40px, calc(8 * var(--svh, 1svh)), 80px);
+}
+.ka-legal__part h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 48px);
+  line-height: 1.05;
+}
+.ka-legal__part p {
+  max-width: 40rem;
+  margin: 0;
+  font-size: calc(18px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.ka-legal__part p + p {
+  margin-top: 14px;
+}
+.ka-legal__part a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ka-legal__date {
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  font-size: calc(14px * var(--text-scale, 1));
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+@media (max-width: 1023px) {
+  .ka-legal {
+    padding-inline: clamp(32px, 9vw, 80px);
+  }
+  .ka-legal__title {
+    font-size: min(10.4vw, 84px);
+  }
+  .ka-legal__part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ka-legal-page header::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 130px;
+  pointer-events: none;
+  background: linear-gradient(var(--bg) 62%, transparent);
+}

@@ -1,0 +1,33 @@
+// ===============================================
+// FOOTER
+// Same as the current website, with larger text
+// ===============================================
+
+.ka-footer {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 16px 24px;
+    padding: 40px 28px 88px; // phones: the system button stays under the text
+    border-top: 1px solid var(--border);
+
+    h3 {
+        margin: 0 0 8px;
+        color: var(--accent);
+        font: 700 calc(18px * var(--text-scale, 1))/1.2 "Exo 2", sans-serif;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    p { margin: 0; font-size: calc(15px * var(--text-scale, 1)); font-weight: 400; line-height: 1.55; letter-spacing: 0.9px; }
+
+    @media (min-width: 768px) {
+        grid-template-columns: 1fr 1fr;
+
+        &__other-infos { text-align: end; }
+    }
+
+    @media (min-width: 992px) { padding: 40px clamp(16px, 8vw, 150px) 88px; }
+}
+
+.ka-footer a { text-decoration: underline; text-underline-offset: 4px; transition: color 300ms; &:hover { color: var(--primary); } }

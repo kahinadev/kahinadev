@@ -1,0 +1,104 @@
+{
+  "redirects": [
+    {
+      "source": "/portfolio.html",
+      "destination": "/projets.html",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/projets.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio.html",
+      "destination": "/en/projets.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/portfolio",
+      "destination": "/en/projets.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-bntcook.html",
+      "destination": "/projet-bntcook.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-bntcook",
+      "destination": "/projet-bntcook.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/project-bntcook.html",
+      "destination": "/en/projet-bntcook.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/project-bntcook",
+      "destination": "/en/projet-bntcook.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-portfolio-salah.html",
+      "destination": "/projet-salah.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-portfolio-salah",
+      "destination": "/projet-salah.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/project-portfolio-salah.html",
+      "destination": "/en/projet-salah.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/project-portfolio-salah",
+      "destination": "/en/projet-salah.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-portfolio.html",
+      "destination": "/projet-kahinadev.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-portfolio",
+      "destination": "/projet-kahinadev.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/project-portfolio.html",
+      "destination": "/en/projet-kahinadev.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/project-portfolio",
+      "destination": "/en/projet-kahinadev.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-sayorane.html",
+      "destination": "/projets.html",
+      "permanent": false
+    },
+    {
+      "source": "/project-sayorane",
+      "destination": "/projets.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/project-sayorane.html",
+      "destination": "/en/projets.html",
+      "permanent": false
+    },
+    {
+      "source": "/en/project-sayorane",
+      "destination": "/en/projets.html",
+      "permanent": false
+    }
+  ]
+}

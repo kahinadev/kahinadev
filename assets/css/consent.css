@@ -1,0 +1,100 @@
+.ka-consent.edge {
+  --cut: 20px;
+  position: fixed;
+  right: clamp(16px, 2.5vw, 40px);
+  bottom: 1rem;
+  z-index: 150;
+  width: min(460px, 100vw - 32px);
+  padding: 24px 26px 26px;
+  animation: ka-consent-in 500ms ease-out;
+}
+.ka-consent.edge::before {
+  background: var(--bg);
+}
+.ka-consent.edge p {
+  margin: 0;
+  font-size: calc(16px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.ka-consent.edge a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ka-consent.edge .ka-consent__title {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: calc(18px * var(--text-scale, 1));
+  font-weight: 800;
+}
+.ka-consent.edge .ka-consent__choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+.ka-consent.edge .ka-button {
+  width: 100%;
+}
+.calm .ka-consent.edge {
+  animation: none;
+}
+@media (min-width: 1100px) {
+  .ka-consent.edge {
+    --cut: 14px;
+    left: calc(clamp(16px, 2.5vw, 40px) + 160px * var(--text-scale, 1) + 16px);
+    width: auto;
+    padding: 12px 14px 12px 24px;
+  }
+  .ka-consent.edge .ka-consent__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .ka-consent.edge .ka-consent__title {
+    margin-bottom: 2px;
+    font-size: calc(16px * var(--text-scale, 1));
+  }
+  .ka-consent.edge .ka-consent__choice {
+    flex: none;
+    grid-template-columns: repeat(2, minmax(130px, auto));
+    margin: 0;
+  }
+}
+@media (max-width: 767px) {
+  .ka-consent.edge {
+    right: 16px;
+    padding: 20px;
+  }
+}
+
+.ka-footer__cookies {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 300ms;
+}
+.ka-footer__cookies:hover {
+  color: var(--primary);
+}
+
+@keyframes ka-consent-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ka-consent.edge {
+    animation: none;
+  }
+}

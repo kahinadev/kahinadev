@@ -1,0 +1,54 @@
+/* Shared by every page : colours, type, header, menu, system panel */
+@font-face{font-family:Iceberg;src:url(../fonts/iceberg.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Exo 2";src:url(../fonts/exo2.woff2) format("woff2");font-weight:100 900;font-display:swap}
+[data-ka=dark]{color-scheme:dark;--text:#F0EEFF;--bg:#080808;--primary:#BF83FC;--secondary:#CDB2E9;--accent:#D9674A;--details:#b54326;--border:rgba(240,238,255,.49);--glass:rgba(8,8,8,.337);--strong:rgba(8,8,8,.92)}
+[data-ka=light]{color-scheme:light;--text:#080808;--bg:#F0EEFF;--primary:#6B03D3;--secondary:#40037C;--accent:#B54326;--details:#D9674A;--border:rgba(8,8,8,.6);--glass:rgba(240,238,255,.337);--strong:rgba(240,238,255,.94)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--text);font:400 16px/1.3 "Exo 2",sans-serif;letter-spacing:.9px;overflow-x:clip}
+h1,h2,h3{font-family:Iceberg,sans-serif;font-weight:900;font-size:54px;line-height:1.2;letter-spacing:normal;text-transform:uppercase;margin:0;overflow-wrap:break-word}
+h1 .hl,h2 span{color:var(--primary)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+@media(min-width:768px){h1,h2{font-size:80px}}@media(min-width:1024px){h1,h2{font-size:100px}h2.s{font-size:90px}}
+picture{display:contents}p{margin:0 0 16px}a{color:inherit;text-decoration:none}
+.subtitle{color:var(--accent);font-size:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase}#name svg{flex:none;width:.8em;height:.73em}
+.tag{border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;text-transform:uppercase;white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#dots{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.sec{position:relative;z-index:1;padding:80px 1rem}@media(min-width:1024px){.sec{padding:10rem 5rem}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+header{position:fixed;top:1.5rem;left:0;right:0;z-index:100;margin:0 clamp(16px,2.5vw,40px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+#name{display:flex;align-items:center;gap:10px;font:900 30px/1 Iceberg,sans-serif;letter-spacing:normal;text-transform:uppercase}@media (width < 390px){#name{gap:8px;font-size:26px}}@media (width < 350px){#name{gap:6px;font-size:21px}}
+.round{width:56px;height:56px;display:grid;place-items:center;background:none;border:1px solid var(--border);border-radius:99px;color:var(--text);cursor:pointer}
+.round:hover{color:var(--primary);border-color:var(--primary)}
+#theme{justify-self:end}
+#burger i{display:block;width:30px;height:1px;background:currentColor;margin:1.5px 0}
+[data-ka=dark] .moon,[data-ka=light] .sun{display:none}
+#dock{position:fixed;left:clamp(16px,2.5vw,40px);bottom:1rem;z-index:90;display:grid;justify-items:start;--cut:12px}
+.edge{position:relative;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));background:var(--border);transition:background .3s}
+.edge::before{content:"";position:absolute;inset:1px;background:var(--bg);clip-path:polygon(calc(var(--cut) - .4px) 0,100% 0,100% calc(100% - var(--cut) + .4px),calc(100% - var(--cut) + .4px) 100%,0 100%,0 calc(var(--cut) - .4px))}
+.edge>*{position:relative}
+/* settings, not an action : the only filled button */
+#sys{--fill:#4A1D80;--ink:#F0EEFF;display:flex;align-items:center;gap:12px;height:48px;padding:0 18px;border:0;color:var(--ink);background:var(--fill);font:900 13px/1 "Exo 2",sans-serif;letter-spacing:.9px;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
+[data-ka=light] #sys{--fill:#6B03D3}
+#sys::before{display:none}
+#sys svg{flex:none;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+#sys:hover,#sys[aria-expanded=true]{--fill:#BF83FC;--ink:#080808}[data-ka=light] #sys:hover,[data-ka=light] #sys[aria-expanded=true]{--fill:#4A0294;--ink:#F0EEFF}
+#sys:hover .gear{transform:rotate(45deg)}#sys[aria-expanded=true] .gear{transform:rotate(180deg)}#sys[aria-expanded=true] .chev{transform:rotate(180deg)}
+#sys:focus-visible{outline:0;--fill:var(--accent);--ink:#080808}[data-ka=light] #sys:focus-visible{--ink:#fff}
+#drop{position:absolute;bottom:100%;left:0;width:min(330px,calc(100vw - 32px));padding-bottom:10px;visibility:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .4s cubic-bezier(.22,1,.36,1),visibility .4s}
+#drop.open{visibility:visible;clip-path:inset(0)}
+#info{list-style:none;margin:0;padding:10px 18px;font-size:13px}
+#info li{display:flex;justify-content:space-between;gap:16px;padding:10px 0}
+#info li+li{border-top:1px solid color-mix(in srgb,var(--text) 14%,transparent)}
+#info strong{text-transform:uppercase;font-size:12px}#info span{font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+.calm #drop,.calm #sys svg{transition:none}
+#info .sw{all:unset;box-sizing:border-box;width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--text);font:900 12px/1 "Exo 2",sans-serif;letter-spacing:.9px;text-transform:uppercase;cursor:pointer}
+#info .sw span{color:inherit;font-weight:900}#info .sw:hover{color:var(--primary)}#info .sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sw i{flex:none;position:relative;width:54px;height:28px;background:var(--border);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:background .3s}
+.sw i::before{content:"";position:absolute;inset:1px;background:var(--bg);clip-path:polygon(7.6px 0,100% 0,100% calc(100% - 7.6px),calc(100% - 7.6px) 100%,0 100%,0 7.6px);transition:background .3s}
+.sw i::after{content:"";position:absolute;top:5px;left:5px;width:20px;height:18px;background:var(--text);opacity:.6;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);transition:transform .3s,background .3s,opacity .3s}
+.sw[aria-checked=true] i,.sw[aria-checked=true] i::before{background:var(--primary)}.sw[aria-checked=true] i::after{transform:translateX(24px);background:var(--bg);opacity:1}
+#info li.set{padding:4px 0 8px}#info li.size{align-items:center;padding:8px 0}#info .size div{display:flex;align-items:center;gap:4px}
+#info .size button{--cut:8px;width:40px;height:40px;border:0;color:var(--text);font:900 14px/1 "Exo 2",sans-serif;cursor:pointer}#info .size button:hover{background:var(--primary)}#info .size button:focus-visible{outline:0;background:var(--accent)}#info .size button:disabled{opacity:.35;cursor:default;background:var(--border)}#info output{min-width:46px;text-align:center;font-weight:700;color:var(--primary)}

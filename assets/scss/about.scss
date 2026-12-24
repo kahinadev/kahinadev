@@ -1,0 +1,192 @@
+// ===============================================
+// ABOUT (home preview)
+// Slides over the hero, fills the screen, then its words light up with the scroll
+// ===============================================
+
+.ka-hero { position: sticky; top: 0; z-index: 0; }
+
+// While the next section arrives, the current one dissolves just above it.
+// No plain background and no line: the same particles stay visible everywhere.
+.ka-hero.is-leaving, .ka-about__screen.is-leaving {
+    --edge: calc(100% - var(--hidden));
+
+    mask-image: linear-gradient(#000 calc(var(--edge) - min(var(--hidden), calc(34 * var(--svh, 1svh)))), transparent var(--edge));
+}
+.ka-hero .ka-avatar { transform: translateY(calc(var(--cover, 0) * -7svh)); }
+.ka-hero .ka-hero__content { transform: translateY(calc(var(--cover, 0) * -16svh)); }
+.ka-hero.is-covered { visibility: hidden; }
+
+.ka-about {
+    --page: var(--bg, var(--background));
+
+    position: relative;
+    z-index: 1;
+    height: 320vh;
+    height: calc(320 * var(--svh, 1svh));
+
+    &__screen {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: calc(100 * var(--svh, 1svh));
+        overflow: hidden;
+        overflow: clip;
+    }
+
+    &__content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: clamp(20px, calc(4 * var(--svh, 1svh)), 44px);
+    }
+
+    // Same light and breathing as the hero
+    &__figure {
+        position: absolute;
+        aspect-ratio: 1145 / 1374;
+        opacity: var(--arrive, 1);
+
+        .ka-avatar__halo { opacity: 0.6; }
+
+        img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
+    }
+
+    &__avatar { pointer-events: none; }
+    &__avatar.is-ready img { opacity: 0; }
+
+    // Phones and tablets: avatar above the text, in the room that is left
+    @media (max-width: 1023px), (orientation: portrait) {
+        &__screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 88px clamp(16px, 8vw, 150px) 76px;
+        }
+
+        &__avatar {
+            flex: 1 1 0;
+            position: relative;
+            min-height: 0;
+            max-height: calc(52 * var(--svh, 1svh));
+            margin: 0 calc(-1 * clamp(16px, 8vw, 150px)) -34px;
+            container-type: size;
+            mask-image: linear-gradient(#000 62%, transparent 98%);
+        }
+
+        &__figure {
+            top: 0;
+            left: 50%;
+            height: 172cqh; // from the hair to the hand
+            translate: -50% calc((1 - var(--arrive, 1)) * 40px);
+        }
+
+        // Two steps. First the words, then they leave their place: she grows and the button arrives.
+        // --end, --text-height and --seen are set in about.js
+        &__content { gap: clamp(8px, calc(2 * var(--svh, 1svh)), 28px); }
+        &__avatar { max-height: calc(calc(52 * var(--svh, 1svh)) + var(--end, 0) * calc(12 * var(--svh, 1svh))); pointer-events: auto; cursor: pointer; }
+        &__figure { opacity: calc(var(--arrive, 1) * var(--seen, 1)); }
+        &__text { max-height: calc(var(--text-height, 1000px) * (1 - var(--end, 0))); overflow: clip; opacity: clamp(0, 1 - var(--end, 0) * 2, 1); }
+        &__cta { max-height: calc(56px * var(--end, 1)); }
+    }
+
+    &__head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(10px, calc(1.8 * var(--svh, 1svh)), 18px);
+    }
+
+    &__title {
+        font-size: min(6.3vw, calc(11.4 * var(--svh, 1svh)), 112px);
+        line-height: 1;
+
+        // Always on its own line
+        span { display: block; white-space: nowrap; }
+    }
+
+    &__text {
+        max-width: min(100%, 40rem);
+        margin: 0;
+        font-size: min(18px * var(--text-scale, 1), max(18px, calc(2.9 * var(--svh, 1svh)))); // one size on every screen
+        font-weight: 600;
+        line-height: 1.5;
+        letter-spacing: 0;
+        text-align: justify;
+        text-align-last: center;
+
+        span { opacity: 0.2; }
+        .is-key { color: var(--primary); }
+    }
+
+    &__cta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 500ms, transform 500ms;
+
+        &.is-on { opacity: 1; transform: none; }
+    }
+
+    &__hint {
+        margin: 0;
+        color: var(--accent);
+        font-size: min(18px * var(--text-scale, 1), 5.4vw);
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    // Large screens: text on the left, avatar on the right
+    @media (min-width: 1024px) and (orientation: landscape) {
+        &__screen {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+            align-items: center;
+            padding: 96px clamp(16px, 4vw, 80px) 76px clamp(16px, 8vw, 150px);
+        }
+
+        // Everything starts on the same line on the left
+        &__content { grid-area: 1 / 1; align-items: flex-start; text-align: left; }
+        &__head, &__cta { align-items: flex-start; }
+        &__text { text-align-last: left; }
+
+        &__avatar {
+            position: absolute;
+            inset: 0;
+            mask-image: linear-gradient(#000 76%, transparent 99%);
+        }
+
+        &__figure {
+            top: 92px;
+            left: 74%;
+            height: calc((calc(100 * var(--svh, 1svh)) - 92px) / 0.88);
+            translate: calc(-50% + (1 - var(--arrive, 1)) * 90px) 0;
+        }
+    }
+
+    @media (max-width: 767px) {
+        &__title { font-size: min(13vw, calc(7.4 * var(--svh, 1svh))); }
+        &__text { max-width: none; line-height: 1.38; }
+    }
+}
+
+// Effects off: a normal section, everything readable at once
+.calm, [data-effects="off"] {
+    .ka-hero { position: relative; }
+    .ka-hero, .ka-about__screen { mask-image: none !important; }
+    .ka-hero .ka-avatar, .ka-hero .ka-hero__content { transform: none; }
+    .ka-about { --arrive: 1 !important; height: auto !important; }
+    .ka-about .ka-avatar__scene { animation: none; }
+
+    @media (max-width: 1023px), (orientation: portrait) { .ka-about__avatar { flex: none; height: calc(38 * var(--svh, 1svh)); } }
+    .ka-about__screen { position: relative; height: auto; min-height: calc(100 * var(--svh, 1svh)); }
+    .ka-about__text { max-height: none; opacity: 1; }
+    .ka-about__text span { opacity: 1 !important; }
+    .ka-about__cta { max-height: none; opacity: 1; transform: none; transition: none; }
+}

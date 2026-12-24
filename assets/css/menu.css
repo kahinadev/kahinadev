@@ -1,0 +1,243 @@
+.ka-menu {
+  --cut: 34px;
+  --pad: clamp(24px, 7vw, 40px);
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  background: var(--bg);
+  visibility: hidden;
+  translate: -100% 0;
+  transition: translate 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 600ms;
+}
+.ka-menu.active {
+  visibility: visible;
+  translate: 0 0;
+}
+.ka-menu__label {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: calc(14px * var(--text-scale, 1));
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.ka-menu__label::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  background: var(--accent);
+}
+.ka-menu > .ka-menu__label {
+  min-height: 56px;
+  margin: 1.5rem var(--pad) 0;
+  padding-right: 70px;
+}
+.ka-menu #close {
+  position: absolute;
+  top: 1.5rem;
+  right: clamp(16px, 2.5vw, 40px);
+}
+.ka-menu__nav {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px var(--pad);
+}
+.ka-menu__marker {
+  --cut: 14px;
+  position: absolute;
+  top: 0;
+  left: calc(var(--pad) - 18px);
+  right: calc(var(--pad) - 18px);
+  height: var(--height, 0);
+  background: var(--primary);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  transform: translateY(var(--top, 0));
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), height 420ms;
+}
+.ka-menu__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(8px, calc(1.7 * var(--svh, 1svh)), 16px) 0;
+  font: 900 clamp(28px, min(9.6vw, calc(7.4 * var(--svh, 1svh))), 60px) / 1.05 Iceberg, sans-serif;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 250ms, padding 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ka-menu__link svg {
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  opacity: 0;
+  translate: -14px 0;
+  transition: opacity 250ms, translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ka-menu__link:focus-visible {
+  outline: 0;
+}
+.ka-menu__link.is-marked {
+  color: var(--bg);
+  padding-left: 8px;
+}
+.ka-menu__link.is-marked svg {
+  opacity: 1;
+  translate: 0 0;
+}
+.ka-menu__networks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 2.5rem;
+  margin: 0 var(--pad);
+  padding: 22px 0 calc(26px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+}
+.ka-menu__networks a {
+  display: block;
+  padding: 5px 0;
+  font-size: calc(14px * var(--text-scale, 1));
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+  transition: color 250ms;
+}
+.ka-menu__networks a:hover {
+  color: var(--primary);
+}
+.ka-menu__lang {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 0 auto;
+  font-size: calc(14px * var(--text-scale, 1));
+  font-weight: 700;
+}
+.ka-menu__lang span, .ka-menu__lang a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.ka-menu__lang span {
+  color: var(--bg);
+  background: var(--primary);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+.ka-menu.active .ka-menu__link {
+  animation: ka-menu-in 520ms calc(140ms + var(--i) * 55ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.ka-menu.active .ka-menu__marker {
+  animation: ka-menu-marker 520ms 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.ka-menu__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: rgba(8, 8, 8, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms;
+}
+.ka-menu.active + .ka-menu__veil {
+  opacity: 1;
+}
+@media (min-width: 1024px), (min-width: 600px) and (hover: hover) and (pointer: fine) {
+  .ka-menu {
+    --pad: 44px;
+    inset: 12px auto 12px 12px;
+    width: min(480px, 48vw);
+    translate: calc(-100% - 24px) 0;
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  }
+  .ka-menu::before {
+    --in: calc(100% - var(--cut) - 0.6px);
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--border);
+    clip-path: polygon(evenodd, 0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 0, 1px 1px, var(--in) 1px, calc(100% - 1px) calc(var(--cut) + 0.6px), calc(100% - 1px) calc(100% - 1px), calc(var(--cut) + 0.6px) calc(100% - 1px), 1px var(--in), 1px 1px);
+  }
+  .ka-menu > .ka-menu__label {
+    margin-top: 22px;
+  }
+  .ka-menu #close {
+    top: 22px;
+    right: 40px;
+  }
+  .ka-menu .ka-menu__link {
+    font-size: clamp(26px, min(4.2vw, calc(6.6 * var(--svh, 1svh))), 45px);
+  }
+}
+
+@keyframes ka-menu-in {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
+}
+@keyframes ka-menu-marker {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+.calm .ka-menu, .calm .ka-menu * {
+  transition: none !important;
+  animation: none !important;
+}
+
+.ka-skip {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 400;
+  padding: 16px 26px;
+  color: var(--bg);
+  background: var(--primary);
+  font: 900 calc(14px * var(--text-scale, 1)) / 1.2 "Exo 2", sans-serif;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  translate: -50% -200%;
+  transition: translate 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ka-skip:focus {
+  outline: 0;
+  translate: -50% 0;
+}
+
+[tabindex="-1"]:focus {
+  outline: 0;
+}
+
+.ka-header__end {
+  justify-self: end;
+  display: flex;
+  gap: 10px;
+}
+
+.ka-lang {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+@media (max-width: 767px) {
+  .ka-lang.round {
+    display: none;
+  }
+}

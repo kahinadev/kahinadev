@@ -1,0 +1,92 @@
+.ka-avatar {
+  position: relative;
+  flex: none;
+  height: var(--avatar-height, 600px);
+  aspect-ratio: 1176 / 1337;
+}
+.ka-avatar__halo {
+  position: absolute;
+  inset: -6% -34%;
+  pointer-events: none;
+  opacity: 0.3;
+  background: radial-gradient(closest-side at 32% 48%, var(--avatar-halo-violet, rgba(191, 131, 252, 0.4)), transparent), radial-gradient(closest-side at 68% 52%, var(--avatar-halo-orange, rgba(241, 141, 116, 0.28)), transparent);
+  transition: opacity var(--avatar-wake, 1500ms) ease-in-out;
+}
+.ka-avatar__scene {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation: ka-avatar-breath 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+.ka-avatar__body {
+  position: absolute;
+  inset: 0;
+  filter: brightness(0.72);
+  transition: filter var(--avatar-wake, 1500ms) ease-in-out;
+}
+.ka-avatar__base, .ka-avatar__neon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.ka-avatar__eyes {
+  position: absolute;
+}
+.ka-avatar__neon {
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity var(--avatar-wake, 1500ms) ease-in-out;
+}
+.ka-avatar__trigger {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  clip-path: polygon(50% 0, 66% 4%, 78% 22%, 85% 46%, 97% 66%, 100% 84%, 92% 100%, 8% 100%, 0 84%, 5% 66%, 16% 46%, 25% 22%, 36% 4%);
+}
+.ka-avatar__trigger:focus-visible {
+  clip-path: none;
+  outline: 2px solid #BF83FC;
+  outline-offset: -4px;
+  border-radius: 24px;
+}
+.ka-avatar[data-avatar-state=waking] .ka-avatar__halo, .ka-avatar[data-avatar-state=awake] .ka-avatar__halo {
+  opacity: 0.75;
+}
+.ka-avatar[data-avatar-state=waking] .ka-avatar__body, .ka-avatar[data-avatar-state=awake] .ka-avatar__body {
+  filter: brightness(1.04);
+}
+.ka-avatar[data-avatar-state=waking] .ka-avatar__neon, .ka-avatar[data-avatar-state=awake] .ka-avatar__neon {
+  opacity: 0.6;
+}
+.ka-avatar.is-paused .ka-avatar__scene {
+  animation-play-state: paused;
+}
+.ka-avatar.is-still .ka-avatar__scene {
+  animation: none;
+}
+.ka-avatar.is-still * {
+  transition: none;
+}
+
+[data-theme=light] .ka-avatar,
+[data-ka=light] .ka-avatar {
+  --avatar-halo-violet: rgba(166, 77, 255, 0.78);
+  --avatar-halo-orange: rgba(255, 122, 82, 0.66);
+}
+
+@keyframes ka-avatar-breath {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.01);
+  }
+}

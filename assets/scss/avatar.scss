@@ -1,0 +1,103 @@
+// ===============================================
+// AVATAR
+// Reusable component. The parent sets --avatar-height.
+// ===============================================
+
+$avatar-violet: #BF83FC;
+$avatar-orange: #F18D74;
+
+.ka-avatar {
+    position: relative;
+    flex: none;
+    height: var(--avatar-height, 600px);
+    aspect-ratio: 1176 / 1337;
+
+    // Soft light behind the avatar
+    &__halo {
+        position: absolute;
+        inset: -6% -34%;
+        pointer-events: none;
+        opacity: 0.3;
+        background:
+            radial-gradient(closest-side at 32% 48%, var(--avatar-halo-violet, #{rgba($avatar-violet, 0.4)}), transparent),
+            radial-gradient(closest-side at 68% 52%, var(--avatar-halo-orange, #{rgba($avatar-orange, 0.28)}), transparent);
+        transition: opacity var(--avatar-wake, 1500ms) ease-in-out;
+    }
+
+    // Breathing: same scale on both axes, so nothing is distorted
+    &__scene {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 100%;
+        animation: ka-avatar-breath 5.5s ease-in-out infinite;
+        will-change: transform;
+    }
+
+    &__body {
+        position: absolute;
+        inset: 0;
+        filter: brightness(0.72);
+        transition: filter var(--avatar-wake, 1500ms) ease-in-out;
+    }
+
+    &__base,
+    &__neon {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        user-select: none;
+    }
+
+    &__eyes { position: absolute; }
+
+    &__neon {
+        opacity: 0;
+        mix-blend-mode: screen;
+        transition: opacity var(--avatar-wake, 1500ms) ease-in-out;
+    }
+
+    // Interactive zone, cut along the silhouette
+    &__trigger {
+        position: absolute;
+        inset: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        clip-path: polygon(50% 0, 66% 4%, 78% 22%, 85% 46%, 97% 66%, 100% 84%, 92% 100%, 8% 100%, 0 84%, 5% 66%, 16% 46%, 25% 22%, 36% 4%);
+
+        &:focus-visible {
+            clip-path: none;
+            outline: 2px solid $avatar-violet;
+            outline-offset: -4px;
+            border-radius: 24px;
+        }
+    }
+
+    // Waking and awake
+    &[data-avatar-state="waking"],
+    &[data-avatar-state="awake"] {
+        .ka-avatar__halo { opacity: 0.75; }
+        .ka-avatar__body { filter: brightness(1.04); }
+        .ka-avatar__neon { opacity: 0.6; }
+    }
+
+    &.is-paused &__scene { animation-play-state: paused; }
+    &.is-still &__scene { animation: none; }
+    &.is-still * { transition: none; }
+}
+
+// Light theme: a pale background needs stronger colors for the same glow
+[data-theme="light"] .ka-avatar,
+[data-ka="light"] .ka-avatar {
+    --avatar-halo-violet: #{rgba(#A64DFF, 0.78)};
+    --avatar-halo-orange: #{rgba(#FF7A52, 0.66)};
+}
+
+@keyframes ka-avatar-breath {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.01); }
+}

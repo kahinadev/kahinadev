@@ -1,0 +1,20 @@
+.ka-button.edge {
+  --cut: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  color: var(--text);
+  font: 900 calc(13px * var(--text-scale, 1)) / 1.2 "Exo 2", sans-serif;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 300ms, color 300ms;
+}
+.ka-button.edge:hover, .ka-button.edge:focus-visible {
+  outline: 0;
+  background: var(--primary);
+  color: var(--primary);
+}

@@ -1,0 +1,253 @@
+.ka-services {
+  --page: var(--bg, var(--background));
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+  margin-top: -100svh;
+}
+.ka-services.is-fixed {
+  height: 400vh;
+  height: calc(400 * var(--svh, 1svh));
+}
+.ka-services__screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: calc(100 * var(--svh, 1svh));
+  padding: 88px clamp(16px, 8vw, 150px) 28px;
+}
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .ka-services__screen {
+    padding-bottom: 76px;
+  }
+}
+.ka-services__screen {
+  text-align: center;
+}
+.ka-services.is-fixed .ka-services__screen {
+  position: sticky;
+  top: 0;
+  height: calc(100 * var(--svh, 1svh));
+}
+.ka-services__intro.subtitle {
+  margin: 8px 0 clamp(28px, calc(4.6 * var(--svh, 1svh)), 48px);
+  font-size: min(18px * var(--text-scale, 1), 5.4vw);
+}
+.ka-services__title {
+  margin: 0;
+  font-size: min(7vw, calc(9.4 * var(--svh, 1svh)), 96px);
+  line-height: 1;
+}
+.ka-services__title span {
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .ka-services__screen {
+    padding: 108px 32px 16px;
+  }
+  .ka-services__title {
+    font-size: min(13vw, calc(10 * var(--svh, 1svh)));
+  }
+}
+
+header::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 130px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(var(--bg, var(--background)) 62%, transparent);
+  transition: opacity 300ms;
+}
+
+.has-scrolled-content header::before {
+  opacity: 1;
+}
+
+.ka-about.is-covered .ka-about__screen {
+  visibility: hidden;
+}
+
+.ka-accordion {
+  --cut: 18px;
+  --tab: 90px;
+  --gap: 14px;
+  --time: 750ms;
+  --ease: cubic-bezier(0.5, 0, 0.15, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.ka-accordion__panel.edge {
+  padding: 14px;
+  background: var(--page);
+}
+.ka-accordion__panel.edge::before {
+  --in: calc(var(--cut) + 0.6px);
+  inset: 0;
+  background: var(--border);
+  clip-path: polygon(evenodd, var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut), var(--cut) 0, var(--in) 1px, calc(100% - 1px) 1px, calc(100% - 1px) calc(100% - var(--in)), calc(100% - var(--in)) calc(100% - 1px), 1px calc(100% - 1px), 1px var(--in), var(--in) 1px);
+  transition: background var(--time);
+}
+.ka-accordion__trigger {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: 700 calc(16px * var(--text-scale, 1)) / 1.3 "Exo 2", sans-serif;
+  letter-spacing: 0.9px;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ka-accordion__trigger:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.ka-accordion__index, .ka-accordion__icon {
+  --cut: 9px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+}
+.ka-accordion__index.edge, .ka-accordion__index::before, .ka-accordion__index b {
+  transition: background var(--time), color var(--time);
+}
+.is-active .ka-accordion__index.edge, .is-active .ka-accordion__index::before {
+  background: var(--primary);
+}
+.is-active .ka-accordion__index b {
+  color: var(--page);
+}
+.ka-accordion__label {
+  flex: 1;
+}
+.ka-accordion__label, .ka-accordion__icon.edge {
+  transition: opacity 350ms 250ms;
+}
+.is-active .ka-accordion__label, .is-active .ka-accordion__icon.edge {
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.ka-accordion__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--time) var(--ease), opacity 200ms;
+}
+.is-active .ka-accordion__body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows var(--time) var(--ease), opacity 450ms 320ms;
+}
+.ka-accordion__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.ka-accordion__copy {
+  padding: 20px 2px 4px;
+}
+.ka-accordion__tags {
+  display: none;
+}
+.ka-accordion__name {
+  margin: 0 0 12px;
+  font: 700 calc(34px * var(--text-scale, 1)) / 1.05 "Exo 2", sans-serif;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+.ka-accordion__copy p {
+  font-size: calc(18px * var(--text-scale, 1));
+  line-height: 1.5;
+}
+.ka-accordion__copy .subtitle {
+  margin-bottom: 14px;
+  font-size: calc(18px * var(--text-scale, 1));
+  line-height: 1.3;
+}
+.ka-accordion__link {
+  margin-top: 4px;
+}
+@media (min-width: 1024px) {
+  .ka-accordion {
+    --open: min(610px, calc(84vw - 4 * (var(--tab) + var(--gap))));
+    flex-direction: row;
+    gap: var(--gap);
+    width: calc(var(--open) + 4 * (var(--tab) + var(--gap)));
+    flex: 1 1 0;
+    min-height: 21rem;
+    max-height: 46rem;
+  }
+  .ka-accordion__panel.edge {
+    flex: none;
+    width: var(--tab);
+    padding: 0;
+    overflow: hidden;
+    transition: width var(--time) var(--ease);
+  }
+  .ka-accordion__panel.edge.is-active {
+    width: var(--open);
+  }
+  .ka-accordion__trigger {
+    position: absolute !important;
+    inset: 0 auto 0 0;
+    z-index: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    width: calc(var(--tab) - 2px);
+    padding: 18px 0;
+  }
+  .ka-accordion__label {
+    flex: none;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .ka-accordion__body {
+    position: absolute !important;
+    inset: 0 auto 0 var(--tab);
+    display: block;
+    width: calc(var(--open) - var(--tab) - 28px);
+  }
+  .ka-accordion__inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 0 30px;
+  }
+  .ka-accordion__copy {
+    padding: 0;
+  }
+  .ka-accordion__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+}
+
+.calm .ka-services, [data-effects=off] .ka-services {
+  margin-top: 0;
+}
+.calm .ka-about__screen, [data-effects=off] .ka-about__screen {
+  visibility: visible !important;
+}
+.calm .ka-accordion, .calm .ka-accordion *, [data-effects=off] .ka-accordion, [data-effects=off] .ka-accordion * {
+  transition: none !important;
+}

@@ -1,0 +1,488 @@
+// ===============================================
+// PROJECT PAGE
+// Model for every project: the picture opens, the story, the choices, the results, the next one.
+// The "story" step is a .ka-chapter of the story page.
+// ===============================================
+
+// ---------- Opening: the picture grows until it fills the screen ----------
+
+.ka-cover {
+    --grow: 0;
+    --wide: min(560px, 74vw);
+
+    position: relative;
+    z-index: 1;
+    height: 360vh;
+    height: calc(360 * var(--svh, 1svh));
+
+    &__screen { --out: 0; position: sticky; top: 0; height: 100vh; height: calc(100 * var(--svh, 1svh)); overflow: hidden; overflow: clip; }
+
+    &__head {
+        position: absolute;
+        inset: calc(16 * var(--svh, 1svh)) 16px auto;
+        display: grid;
+        justify-items: center;
+        gap: clamp(10px, calc(1.8 * var(--svh, 1svh)), 18px);
+        text-align: center;
+        opacity: clamp(0, 1 - var(--grow) * 2.4, 1);
+        translate: 0 calc(var(--grow) * -14svh);
+    }
+
+    &__title { margin: 0; font-size: min(13vw, calc(23 * var(--svh, 1svh)), 210px); line-height: 0.95; white-space: nowrap; }
+
+    &__hint { margin: 0; color: var(--accent); font-size: calc(18px * var(--text-scale, 1)); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+    &__tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+    // From a card at the bottom to the whole screen, under the header and above the system button
+    &__picture {
+        picture { display: contents; }
+
+        --cut: 26px;
+        --from: calc(50vw - var(--wide) / 2);
+        --edge: clamp(16px, 2.5vw, 40px);
+        --start: calc(60 * var(--svh, 1svh));
+
+        position: absolute;
+        top: calc(var(--start) + (96px - var(--start)) * var(--grow));
+        bottom: calc(-14svh + (80px + calc(14 * var(--svh, 1svh))) * var(--grow));
+        left: calc(var(--from) + (var(--edge) - var(--from)) * var(--grow));
+        right: calc(var(--from) + (var(--edge) - var(--from)) * var(--grow));
+        overflow: hidden;
+        clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+        opacity: calc(1 - var(--out));
+        translate: calc(var(--out) * 60vw) 0;
+
+        img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 47% 42%; scale: calc(1.18 - var(--grow) * 0.18); }
+    }
+
+    // Phones and tablets: more air under the header, the picture close to the tags
+    @media (max-width: 1023px), (orientation: portrait) {
+        &__head { inset-block-start: max(140px, calc(16 * var(--svh, 1svh))); }
+        &__picture { --start: calc(var(--below, calc(45 * var(--svh, 1svh))) + 40px); }
+    }
+
+    @media (max-width: 767px) {
+        &__title { font-size: min(16.5vw, calc(12 * var(--svh, 1svh))); }
+        &__hint { font-size: min(18px * var(--text-scale, 1), 4.6vw); }
+    }
+}
+
+// ---------- The flyer, in the place of the avatar ----------
+
+.ka-chapter--object {
+    --figure: min(calc(80 * var(--svh, 1svh)) - 40px, 84vw);
+
+    .ka-chapter__figure { bottom: calc(calc(50 * var(--svh, 1svh)) - var(--figure) / 2 - 24px); perspective: 1200px; }
+    .ka-chapter__scene { animation: none; transform: rotateY(var(--tilt-x, -9deg)) rotateX(var(--tilt-y, 3deg)); transition: transform 300ms ease-out; img { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); } }
+
+    // Phones: the whole flyer, under the words
+    @media (max-width: 1023px), (orientation: portrait) {
+        --figure: calc(var(--seen) - 20px);
+
+        .ka-chapter__figure { bottom: 20px; }
+        .ka-chapter__scene { mask-image: none; }
+    }
+}
+
+// ---------- The choices: the picture stays, the camera travels inside it ----------
+
+.ka-focus {
+    --in: 0;
+    --side: clamp(16px, 8vw, 150px);
+
+    position: relative;
+    z-index: 4;
+    height: 560vh;
+    height: calc(560 * var(--svh, 1svh));
+    margin-top: -200vh;
+    margin-top: -200svh;
+    pointer-events: none;
+
+    &__screen { position: sticky; top: 0; height: 100vh; height: calc(100 * var(--svh, 1svh)); overflow: hidden; overflow: clip; }
+
+    &__frame {
+        --cut: 26px;
+
+        position: absolute;
+        top: 110px;
+        right: var(--side);
+        bottom: 84px;
+        width: 44vw;
+        overflow: hidden;
+        clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+        opacity: min(var(--in) * 1.6, 1);
+        translate: calc((1 - var(--in)) * 42vw) 0;
+
+        img { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; will-change: transform; user-select: none; }
+    }
+
+    &__content {
+        position: absolute;
+        top: calc(50% + 12px);
+        left: var(--side);
+        width: min(36vw, 34rem);
+        opacity: var(--in);
+        translate: calc((1 - var(--in)) * -12vw) 0;
+        transform: translateY(-50%);
+    }
+
+    &__hint { margin: 0 0 clamp(10px, calc(2 * var(--svh, 1svh)), 18px); color: var(--accent); font-size: min(18px * var(--text-scale, 1), calc(3 * var(--svh, 1svh))); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+    &__steps { display: grid; }
+
+    &__step {
+        grid-area: 1 / 1;
+        opacity: var(--show, 0);
+        translate: 0 var(--rise, 0);
+
+        h2 { margin: 0 0 clamp(14px, calc(2.6 * var(--svh, 1svh)), 26px); font-size: min(5vw, calc(10 * var(--svh, 1svh)), 88px); line-height: 1; white-space: nowrap; span { display: block; } }
+        p { margin: 0; font-size: min(18px * var(--text-scale, 1), max(18px, calc(2.9 * var(--svh, 1svh)))); font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+    }
+
+    // Colours picked in the flyer
+    &__colors {
+        display: flex;
+        gap: 10px;
+        margin: clamp(14px, calc(3 * var(--svh, 1svh)), 28px) 0 0;
+        padding: 0;
+        list-style: none;
+
+        li { width: clamp(40px, 4vw, 62px); aspect-ratio: 1; background: var(--color); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+    }
+
+    &__progress {
+        display: flex;
+        gap: 6px;
+        margin-top: clamp(18px, calc(4 * var(--svh, 1svh)), 40px);
+
+        i { width: 44px; height: 3px; background: color-mix(in srgb, var(--text) 22%, transparent); transition: background 400ms; }
+        i.is-on { background: var(--primary); }
+    }
+
+    @media (max-width: 1023px), (orientation: portrait) {
+        --side: clamp(16px, 6vw, 60px);
+
+        &__frame { top: 100px; left: var(--side); width: auto; bottom: auto; height: calc(calc(100 * var(--svh, 1svh)) - 100px - var(--words, 300px) - 92px); }
+
+        &__content {
+            top: auto;
+            bottom: 82px;
+            left: clamp(32px, 9vw, 80px);
+            right: clamp(32px, 9vw, 80px);
+            width: auto;
+            transform: none;
+            text-align: center;
+        }
+
+        &__step { h2 { margin-bottom: 8px; font-size: min(9vw, calc(6 * var(--svh, 1svh)), 60px); span { display: inline; } } p { line-height: 1.4; } }
+        &__hint { margin-bottom: 6px; font-size: min(18px * var(--text-scale, 1), 4.1vw); }
+        &__colors { justify-content: center; margin-top: 10px; li { width: 34px; } }
+        &__progress { justify-content: center; margin-top: 14px; i { width: 30px; } }
+    }
+}
+
+// ---------- The results ----------
+
+.ka-results {
+    position: relative;
+    z-index: 5;
+    padding: clamp(70px, calc(12 * var(--svh, 1svh)), 130px) clamp(16px, 8vw, 150px) clamp(50px, calc(9 * var(--svh, 1svh)), 100px);
+
+    &__head { display: grid; gap: 14px; }
+    &__title { margin: 0; font-size: min(6.3vw, calc(11.4 * var(--svh, 1svh)), 112px); line-height: 1; white-space: nowrap; }
+    &__hint { margin: 0; color: var(--accent); font-size: calc(18px * var(--text-scale, 1)); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+    &__main { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(28px, 6vw, 110px); margin-top: clamp(30px, calc(6 * var(--svh, 1svh)), 64px); }
+
+    &__big {
+        margin: 0;
+
+        b { display: block; color: var(--primary); font: 900 min(27vw, calc(46 * var(--svh, 1svh)), 430px)/0.82 Iceberg, sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+        span { display: block; margin-top: 20px; font-size: calc(20px * var(--text-scale, 1)); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    }
+
+    &__text { max-width: 34rem; margin: 0; font-size: calc(18px * var(--text-scale, 1)); font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+
+    &__source { margin: clamp(44px, calc(8 * var(--svh, 1svh)), 84px) 0 0; font-size: calc(14px * var(--text-scale, 1)); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        margin: 14px 0 0;
+        border-top: 1px solid var(--border);
+
+        div { padding: 22px 16px 6px 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+        dt { font-size: calc(14px * var(--text-scale, 1)); font-weight: 600; line-height: 1.35; }
+        dd { margin: 0; font: 900 clamp(38px, 4.4vw, 72px)/1 Iceberg, sans-serif; letter-spacing: normal; font-variant-numeric: tabular-nums; }
+    }
+
+    @media (max-width: 1023px) {
+        padding-inline: clamp(32px, 9vw, 80px);
+
+        &__title { font-size: min(9.4vw, 72px); }
+        &__main { grid-template-columns: minmax(0, 1fr); }
+        &__big b { font-size: min(46vw, 330px); }
+        &__list { grid-template-columns: repeat(2, minmax(0, 1fr)); div { border-bottom: 1px solid var(--border); padding-bottom: 18px; } }
+    }
+}
+
+// ---------- The next project ----------
+
+.ka-next {
+    position: relative;
+    z-index: 5;
+    padding: 30px clamp(16px, 8vw, 150px) clamp(80px, calc(12 * var(--svh, 1svh)), 120px);
+
+    &__hint { margin: 0 0 16px; color: var(--accent); font-size: calc(18px * var(--text-scale, 1)); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+    &__link {
+        --cut: 26px;
+
+        position: relative;
+        display: grid;
+        place-items: center;
+        height: min(calc(56 * var(--svh, 1svh)), 560px);
+        overflow: hidden;
+        clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+
+        img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; transition: scale 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms; }
+        &::before { content: ""; position: absolute; inset: 0; background: #080808; }
+        strong { position: relative; color: #F0EEFF; font: 900 min(11vw, 150px)/1 Iceberg, sans-serif; letter-spacing: normal; text-transform: uppercase; span { color: #BF83FC; } }
+
+        &:hover img, &:focus-visible img { scale: 1.05; opacity: 0.68; }
+        &:focus-visible { outline: 0; strong { text-decoration: underline; text-decoration-thickness: 4px; } }
+    }
+
+    &__all { margin: 26px 0 0; text-align: center; }
+
+    @media (max-width: 1023px) { padding-inline: clamp(32px, 9vw, 80px); &__link { height: calc(40 * var(--svh, 1svh)); } }
+}
+
+// ---------- Before and after ----------
+
+.ka-cover--site .ka-cover__picture img { object-position: 50% 78%; }
+.ka-cover--site .ka-cover__title { font-size: min(11.4vw, calc(23 * var(--svh, 1svh)), 190px); }
+@media (max-width: 767px) { .ka-cover--site .ka-cover__title { font-size: min(12.4vw, calc(12 * var(--svh, 1svh))); } .ka-cover--site .ka-cover__picture img { object-position: 50% 100%; } }
+
+.ka-compare {
+    --bar: calc(24px + 20px * var(--text-scale, 1));
+    --w: min(54vw, calc(112 * var(--svh, 1svh)));
+
+    height: 715vh;
+    height: calc(715 * var(--svh, 1svh));
+
+    .ka-focus__frame {
+        --wipe: 0;
+
+        top: 50%;
+        bottom: auto;
+        width: var(--w);
+        height: calc(var(--w) / 1.6 + var(--bar));
+        margin-top: 14px;
+        transform: translateY(-50%);
+        background: #2A1B3D;
+    }
+    .ka-focus__content { width: min(27vw, 30rem); }
+    .ka-focus__step h2 { font-size: min(4vw, calc(9 * var(--svh, 1svh)), 76px); }
+
+    &__pair {
+        --wipe: 0;
+
+        position: absolute;
+        inset: var(--bar) 2px 2px;
+        overflow: hidden;
+        background: #080808;
+        opacity: var(--show, 0);
+
+        img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    }
+
+    .ka-compare__after { clip-path: inset(0 0 0 calc((1 - var(--wipe)) * 100%)); }
+
+    &__line {
+        position: absolute;
+        top: var(--bar);
+        bottom: 0;
+        left: calc((1 - var(--wipe)) * 100%);
+        width: 3px;
+        margin-left: -1.5px;
+        opacity: clamp(0, min(var(--wipe) * 20, (1 - var(--wipe)) * 20), 1);
+        background: #BF83FC;
+        box-shadow: 0 0 22px 3px rgba(191, 131, 252, 0.7);
+    }
+
+    &__tag {
+        position: absolute;
+        top: 0;
+        display: flex;
+        align-items: center;
+        height: var(--bar);
+        color: #F0EEFF;
+        font-size: calc(14px * var(--text-scale, 1));
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: 0.9px;
+        text-transform: uppercase;
+
+        &--before { left: 30px; opacity: clamp(0.35, 1.35 - var(--wipe), 1); }
+        &--after { right: 22px; opacity: clamp(0.35, 0.35 + var(--wipe), 1); color: #D9B3FF; }
+    }
+
+    @media (max-width: 1023px), (orientation: portrait) {
+// The picture and its words make one block, in the middle of the screen
+        --bar: calc(24px + 20px * var(--text-scale, 1));
+        --w: min(100vw - 40px, (calc(100 * var(--svh, 1svh)) - var(--words, 300px) - 234px - var(--bar)) * 1.6);
+        --f: calc(var(--w) / 1.6 + var(--bar));
+        --block: calc(var(--f) + 32px + var(--words, 300px));
+        --top: calc(100px + (calc(100 * var(--svh, 1svh)) - 186px - var(--block)) / 2);
+
+        .ka-focus__frame { top: var(--top); right: auto; left: 50%; margin-top: 0; transform: translate(-50%, 0); }
+        .ka-focus__content { top: calc(var(--top) + var(--f) + 32px); bottom: auto; width: auto; }
+        .ka-focus__step h2 { font-size: min(9vw, calc(6 * var(--svh, 1svh)), 60px); }
+    }
+}
+
+// ---------- Phones ----------
+
+.ka-phone {
+    height: 100%;
+    padding: 2.9%;
+    background: #15121B;
+    border-radius: 13% / 6.2%;
+    box-shadow: 0 0 0 1px rgba(240, 238, 255, 0.28), 0 30px 80px rgba(0, 0, 0, 0.45);
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 10.6% / 4.9%; }
+}
+
+.ka-chapter--object .ka-phone img { box-shadow: none; }
+
+.ka-devices {
+    position: relative;
+    z-index: 5;
+    // The fixed screen above already ends with an empty band
+    margin-top: -7svh;
+    padding: 40px clamp(16px, 8vw, 150px) clamp(50px, calc(9 * var(--svh, 1svh)), 100px);
+
+    .ka-results__hint { margin-top: 14px; }
+
+    &__list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(28px, 6vw, 110px);
+        margin: clamp(34px, calc(7 * var(--svh, 1svh)), 70px) 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .ka-phone { height: auto; aspect-ratio: 414 / 868; }
+    h3 { margin: 30px 0 8px; font-size: min(2.2vw, 34px); line-height: 1.1; }
+    p:not(.ka-results__hint) { margin: 0; font-size: calc(18px * var(--text-scale, 1)); font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+
+    @media (max-width: 1023px) {
+        padding-inline: 0;
+
+        .ka-results__title, .ka-results__hint { padding-inline: clamp(32px, 9vw, 80px); }
+
+        &__list { display: flex; gap: 28px; padding: 4px clamp(32px, 9vw, 80px) 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(32px, 9vw, 80px); scrollbar-width: none; }
+        li { flex: none; width: min(66vw, 320px); scroll-snap-align: start; }
+        h3 { font-size: 26px; }
+    }
+}
+
+// ---------- A computer whose screen changes ----------
+
+.ka-cover--salah .ka-cover__picture img { object-position: 52% 45%; }
+@media (max-width: 767px) { .ka-cover--salah .ka-cover__title { font-size: min(11.6vw, calc(12 * var(--svh, 1svh))); } .ka-cover--salah .ka-cover__picture img { object-position: 58% 50%; } }
+
+.ka-focus__world { position: absolute; top: 0; left: 0; width: 2400px; height: 1800px; transform-origin: 0 0; will-change: transform; }
+.ka-focus__frame .ka-focus__layer { top: 192px; left: 864px; width: 1140px; height: 1116px; }
+
+// ---------- How it was made ----------
+
+.ka-making {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 8vw, 140px);
+    padding: clamp(70px, calc(12 * var(--svh, 1svh)), 130px) clamp(16px, 8vw, 150px) clamp(50px, calc(9 * var(--svh, 1svh)), 100px);
+
+    &__intro { align-self: start; position: sticky; top: clamp(110px, calc(18 * var(--svh, 1svh)), 190px); }
+    .ka-results__title { font-size: min(5.4vw, calc(11.4 * var(--svh, 1svh)), 96px); }
+    .ka-results__hint { margin-top: 14px; }
+    &__text { max-width: 34rem; margin: clamp(22px, calc(4 * var(--svh, 1svh)), 40px) 0 0; font-size: calc(18px * var(--text-scale, 1)); font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+
+    &__list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+
+        li { position: relative; padding: clamp(22px, calc(4 * var(--svh, 1svh)), 36px) 0 clamp(22px, calc(4 * var(--svh, 1svh)), 36px) clamp(64px, 7vw, 110px); border-top: 1px solid var(--border); counter-increment: step; }
+        li:last-child { border-bottom: 1px solid var(--border); }
+        li::before { content: counter(step); position: absolute; left: 0; color: var(--primary); font: 900 clamp(44px, 4.6vw, 72px)/0.8 Iceberg, sans-serif; }
+        h3 { margin: 0 0 10px; font-size: clamp(26px, 2.4vw, 36px); line-height: 1; }
+        p { margin: 0; font-size: calc(18px * var(--text-scale, 1)); font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+    }
+
+    @media (max-width: 1023px) {
+        grid-template-columns: minmax(0, 1fr);
+        padding-inline: clamp(32px, 9vw, 80px);
+
+        &__intro { position: static; }
+        .ka-results__title { font-size: min(9.4vw, 72px); }
+    }
+}
+
+// Effects off: every step in a normal page
+.calm {
+    .ka-cover { height: auto; &__screen { position: relative; height: auto; } &__head { position: relative; inset: auto; padding: calc(16 * var(--svh, 1svh)) 16px 32px; opacity: 1; translate: none; } &__picture {
+        picture { display: contents; }
+ position: relative; inset: auto; margin: 0 clamp(16px, 8vw, 150px); height: calc(70 * var(--svh, 1svh)); opacity: 1; translate: none; img { scale: 1; } } }
+    .ka-chapter--object .ka-chapter__scene { transform: none; }
+    .ka-focus {
+        --in: 1 !important;
+
+        height: auto;
+        margin-top: 0;
+
+        &__screen { position: relative; height: auto; padding: 90px var(--side) 40px; }
+        &__frame { position: relative; inset: auto; width: auto; height: calc(60 * var(--svh, 1svh)); margin-bottom: 40px; img { transform: none !important; position: static; width: 100% !important; height: 100%; object-fit: cover; } }
+        &__content { position: relative; inset: auto; width: auto; transform: none; max-width: 34rem; margin-inline: 0; } @media (max-width: 1023px) { &__content { margin-inline: auto; } }
+        &__steps { gap: 44px; }
+        &__step { grid-area: auto; opacity: 1; translate: none; }
+        &__progress { display: none; }
+    }
+}
+
+// The header stays readable over the sections that scroll
+header::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 130px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(var(--bg, var(--background)) 62%, transparent);
+    transition: opacity 300ms;
+}
+
+.has-scrolled-content header::before { opacity: 1; }
+
+.calm .ka-compare {
+    .ka-focus__frame { width: auto; left: auto; height: auto; max-height: none; aspect-ratio: auto; transform: none; margin: 0 0 40px; clip-path: none; background: none; display: grid; gap: 28px; }
+    .ka-compare__pair { position: relative; inset: auto; opacity: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; img { position: static !important; height: auto !important; } }
+    .ka-compare__after { clip-path: none; }
+    .ka-compare__pair { background: none; }
+    .ka-compare__pair::before, .ka-compare__pair::after { order: -1; font-size: calc(14px * var(--text-scale, 1)); font-weight: 900; letter-spacing: 0.9px; text-transform: uppercase; }
+    .ka-compare__pair::before { content: "Avant"; }
+    .ka-compare__pair::after { content: "Après"; }
+    .ka-compare__line, .ka-compare__tag { display: none; }
+}
+
+.calm .ka-focus__world { position: static; width: 100%; height: 100%; transform: none !important; }
+.calm .ka-focus__frame .ka-focus__layer { display: none; }
+
+.calm .ka-devices { margin-top: 0; }
