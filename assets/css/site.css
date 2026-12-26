@@ -1,6 +1,6 @@
 /* Shared by every page : colours, type, header, menu, system panel */
-@font-face{font-family:Iceberg;src:url(../fonts/iceberg.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Exo 2";src:url(../fonts/exo2.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Iceberg;src:url(../fonts/iceberg-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Exo 2";src:url(../fonts/exo2-latin.woff2) format("woff2");font-weight:400 900;font-display:swap}
 [data-ka=dark]{color-scheme:dark;--text:#F0EEFF;--bg:#080808;--primary:#BF83FC;--secondary:#CDB2E9;--accent:#D9674A;--details:#b54326;--border:rgba(240,238,255,.49);--glass:rgba(8,8,8,.337);--strong:rgba(8,8,8,.92)}
 [data-ka=light]{color-scheme:light;--text:#080808;--bg:#F0EEFF;--primary:#6B03D3;--secondary:#40037C;--accent:#B54326;--details:#D9674A;--border:rgba(8,8,8,.6);--glass:rgba(240,238,255,.337);--strong:rgba(240,238,255,.94)}
 *{box-sizing:border-box;min-width:0}

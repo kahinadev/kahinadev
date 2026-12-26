@@ -44,16 +44,20 @@ document.querySelectorAll('.ka-button,#sys,.sw,#sc a,.ka-contact__link').forEach
 const cv=$('dots'),cx=cv.getContext('2d'),mouse={x:null,y:null};let dots=[],vw=0,vh=0,fr=0,main='',glow='';
 function colors(){const s=getComputedStyle(root);main=s.getPropertyValue('--primary').trim();glow=s.getPropertyValue('--accent').trim();if(!on)paint()}
 function size(){const r=Math.min(2,devicePixelRatio||1);vw=innerWidth;vh=innerHeight;cv.width=vw*r;cv.height=vh*r;cx.setTransform(r,0,0,r,0,0);dots=Array.from({length:matchMedia('(hover: none)').matches?110:210},()=>{const a=(Math.random()-.5)*.8,b=(Math.random()-.5)*.8;return{x:Math.random()*vw,y:Math.random()*vh,a,b,u:a,v:b,s:1+Math.random()*2,g:0}});paint()}
-function paint(k=1){cx.clearRect(0,0,vw,vh);for(const p of dots){let near=false;
+function paint(k=1){const calm=new Path2D();cx.clearRect(0,0,vw,vh);cx.fillStyle=main;for(const p of dots){let near=false;
   if(on&&mouse.x!==null){const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);if(d<160&&d>0){near=true;const f=(1-d/160)*.3*k;p.u+=dx/d*f;p.v+=dy/d*f}}
   p.g=near?Math.min(1,p.g+.1*k):Math.max(0,p.g-.03*k);
   if(on){p.u+=(p.a-p.u)*.03*k;p.v+=(p.b-p.v)*.03*k;p.x=(p.x+p.u*k+vw)%vw;p.y=(p.y+p.v*k+vh)%vh}
-  cx.beginPath();cx.arc(p.x,p.y,p.s,0,7);cx.globalAlpha=.45+p.g*.55;cx.fillStyle=main;cx.shadowBlur=14*p.g;cx.shadowColor=glow;cx.fill()}cx.globalAlpha=1;cx.shadowBlur=0}
+  if(!p.g){calm.moveTo(p.x+p.s,p.y);calm.arc(p.x,p.y,p.s,0,7);continue}
+  cx.beginPath();cx.arc(p.x,p.y,p.s,0,7);cx.globalAlpha=.45+p.g*.55;cx.shadowBlur=14*p.g;cx.shadowColor=glow;cx.fill()}
+  /* every calm dot in one single drawing */
+  cx.globalAlpha=.45;cx.shadowBlur=0;cx.fill(calm);cx.globalAlpha=1}
 addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});root.addEventListener('pointerleave',()=>{mouse.x=mouse.y=null});
 
-function setFx(v,store){on=v;root.classList.toggle('calm',!v);root.dataset.effects=v?'on':'off';$('fx').setAttribute('aria-checked',v);if(store)put('ka-effects',v?'on':'off');cancelAnimationFrame(fr);if(v)loop();else paint()}
-/* 30 drawings per second are enough for slow dots : same speed, half the work */
-let beat=0;function loop(now=0){fr=requestAnimationFrame(loop);if(document.hidden||now-beat<30)return;beat=now;paint(2)}
+let beat=0;
+function setFx(v,store){on=v;root.classList.toggle('calm',!v);root.dataset.effects=v?'on':'off';$('fx').setAttribute('aria-checked',v);if(store)put('ka-effects',v?'on':'off');clearTimeout(beat);cancelAnimationFrame(fr);if(v)loop();else paint()}
+/* 30 drawings per second are enough for slow dots : the browser rests between two drawings */
+function loop(now=0){paint(2);document.dispatchEvent(new CustomEvent('ka-beat',{detail:now}));beat=setTimeout(()=>{fr=requestAnimationFrame(loop)},27)}
 $('fx').onclick=()=>setFx(!on,true);
 size();addEventListener('resize',size);colors();setFx(on);
 }

@@ -31,3 +31,11 @@
 }
 
 .ka-footer a { text-decoration: underline; text-underline-offset: 4px; transition: color 300ms; &:hover { color: var(--primary); } }
+
+/* the two links are easier to touch */
+.ka-footer__legal,
+.ka-footer__cookies {
+  display: inline-block;
+  min-height: 28px;
+  line-height: 28px;
+}

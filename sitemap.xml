@@ -1,75 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://www.kahinadev.com/</loc>
         <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/"/>
-        <lastmod>2026-12-24</lastmod>
-    </url>
-    <url>
-        <loc>https://www.kahinadev.com/en/</loc>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/"/>
-        <lastmod>2026-12-24</lastmod>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kahinadev.com/"/>
+        <lastmod>2026-12-27</lastmod>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/projects/kahinadev-3.jpg</image:loc></image:image>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/projects/bntcook.jpg</image:loc></image:image>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/projects/salah.jpg</image:loc></image:image>
     </url>
     <url>
         <loc>https://www.kahinadev.com/histoire.html</loc>
         <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/histoire.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/histoire.html"/>
-        <lastmod>2026-12-24</lastmod>
-    </url>
-    <url>
-        <loc>https://www.kahinadev.com/projet-bntcook.html</loc>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projet-bntcook.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projet-bntcook.html"/>
-        <lastmod>2026-12-24</lastmod>
-    </url>
-    <url>
-        <loc>https://www.kahinadev.com/projet-kahinadev.html</loc>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projet-kahinadev.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projet-kahinadev.html"/>
-        <lastmod>2026-12-24</lastmod>
-    </url>
-    <url>
-        <loc>https://www.kahinadev.com/projet-salah.html</loc>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projet-salah.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projet-salah.html"/>
-        <lastmod>2026-12-24</lastmod>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kahinadev.com/histoire.html"/>
+        <lastmod>2026-12-27</lastmod>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/story/declic.webp</image:loc></image:image>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/story/today.webp</image:loc></image:image>
     </url>
     <url>
         <loc>https://www.kahinadev.com/projets.html</loc>
         <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projets.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projets.html"/>
-        <lastmod>2026-12-24</lastmod>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kahinadev.com/projets.html"/>
+        <lastmod>2026-12-27</lastmod>
+    </url>
+    <url>
+        <loc>https://www.kahinadev.com/projet-bntcook.html</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projet-bntcook.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projet-bntcook.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kahinadev.com/projet-bntcook.html"/>
+        <lastmod>2026-12-27</lastmod>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/bntcook/mockup-hd.webp</image:loc></image:image>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/bntcook/flyer-hd.webp</image:loc></image:image>
+    </url>
+    <url>
+        <loc>https://www.kahinadev.com/projet-kahinadev.html</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projet-kahinadev.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projet-kahinadev.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kahinadev.com/projet-kahinadev.html"/>
+        <lastmod>2026-12-27</lastmod>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/kahinadev/after-hero.webp</image:loc></image:image>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/kahinadev/before-hero.webp</image:loc></image:image>
+    </url>
+    <url>
+        <loc>https://www.kahinadev.com/projet-salah.html</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projet-salah.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projet-salah.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kahinadev.com/projet-salah.html"/>
+        <lastmod>2026-12-27</lastmod>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/salah/scene.webp</image:loc></image:image>
+    </url>
+    <url>
+        <loc>https://www.kahinadev.com/en/</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kahinadev.com/"/>
+        <lastmod>2026-12-27</lastmod>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/projects/kahinadev-3.jpg</image:loc></image:image>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/projects/bntcook.jpg</image:loc></image:image>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/projects/salah.jpg</image:loc></image:image>
     </url>
     <url>
         <loc>https://www.kahinadev.com/en/histoire.html</loc>
         <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/histoire.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/histoire.html"/>
-        <lastmod>2026-12-24</lastmod>
-    </url>
-    <url>
-        <loc>https://www.kahinadev.com/en/projet-bntcook.html</loc>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projet-bntcook.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projet-bntcook.html"/>
-        <lastmod>2026-12-24</lastmod>
-    </url>
-    <url>
-        <loc>https://www.kahinadev.com/en/projet-kahinadev.html</loc>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projet-kahinadev.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projet-kahinadev.html"/>
-        <lastmod>2026-12-24</lastmod>
-    </url>
-    <url>
-        <loc>https://www.kahinadev.com/en/projet-salah.html</loc>
-        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projet-salah.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projet-salah.html"/>
-        <lastmod>2026-12-24</lastmod>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kahinadev.com/histoire.html"/>
+        <lastmod>2026-12-27</lastmod>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/story/declic.webp</image:loc></image:image>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/story/today.webp</image:loc></image:image>
     </url>
     <url>
         <loc>https://www.kahinadev.com/en/projets.html</loc>
         <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projets.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projets.html"/>
-        <lastmod>2026-12-24</lastmod>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kahinadev.com/projets.html"/>
+        <lastmod>2026-12-27</lastmod>
+    </url>
+    <url>
+        <loc>https://www.kahinadev.com/en/projet-bntcook.html</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projet-bntcook.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projet-bntcook.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kahinadev.com/projet-bntcook.html"/>
+        <lastmod>2026-12-27</lastmod>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/bntcook/mockup-hd.webp</image:loc></image:image>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/bntcook/flyer-hd.webp</image:loc></image:image>
+    </url>
+    <url>
+        <loc>https://www.kahinadev.com/en/projet-kahinadev.html</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projet-kahinadev.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projet-kahinadev.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kahinadev.com/projet-kahinadev.html"/>
+        <lastmod>2026-12-27</lastmod>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/kahinadev/after-hero.webp</image:loc></image:image>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/kahinadev/before-hero.webp</image:loc></image:image>
+    </url>
+    <url>
+        <loc>https://www.kahinadev.com/en/projet-salah.html</loc>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://www.kahinadev.com/projet-salah.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://www.kahinadev.com/en/projet-salah.html"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://www.kahinadev.com/projet-salah.html"/>
+        <lastmod>2026-12-27</lastmod>
+        <image:image><image:loc>https://www.kahinadev.com/assets/img/salah/scene.webp</image:loc></image:image>
     </url>
 </urlset>

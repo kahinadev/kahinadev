@@ -27,11 +27,9 @@
     };
 
     let visible = true;
-    let beat = 0;
-    const loop = (now) => {
-        if (visible && !document.hidden && now - beat > 30) { beat = now; breathe(now); } // slow move: 30 drawings per second
-        requestAnimationFrame(loop);
-    };
+    // Same rhythm as the dots in the background: one drawing for both, 30 times per second
+    document.addEventListener("ka-beat", (event) => { if (size && canvas.isConnected && visible) breathe(event.detail); });
+    new MutationObserver(() => { if (isStill() && canvas.isConnected) breathe(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-effects"] });
     picture.decode().then(() => {
         size = picture.naturalWidth / 1024;
         canvas.width = picture.naturalWidth;
@@ -39,7 +37,6 @@
         breathe(0);
         figure.append(canvas);
         figure.classList.add("is-ready");
-        requestAnimationFrame(loop);
     }).catch(() => {}); // the plain picture stays
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(figure);
 
