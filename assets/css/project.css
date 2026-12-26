@@ -910,3 +910,223 @@ header::before {
 .calm .ka-devices {
   margin-top: 0;
 }
+
+/* ---------- Salah : his universe, his character, the visit ---------- */
+.ka-universe .ka-making__list > li {
+  padding-left: 0;
+}
+.ka-universe .ka-making__list li::before {
+  content: none;
+}
+.ka-universe .ka-making__list h3 {
+  margin-top: 22px;
+}
+.ka-universe__colors {
+  display: grid;
+  grid-template-columns: 2.4fr 1.8fr 0.7fr 0.7fr;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ka-universe__colors li {
+  height: clamp(64px, 7vw, 108px);
+  padding: 0;
+  border: 0;
+  background: var(--color);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 24%, transparent);
+}
+.ka-universe__type {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+}
+.ka-universe__signature {
+  display: block;
+  width: min(62%, 270px);
+  height: auto;
+}
+
+.ka-persona {
+  position: relative;
+  z-index: 5;
+  height: 620vh;
+  height: calc(620 * var(--svh, 1svh));
+}
+.ka-persona__screen {
+  --in: 1;
+  --side: clamp(16px, 8vw, 150px);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: calc(100 * var(--svh, 1svh));
+  overflow: hidden;
+  overflow: clip;
+}
+.ka-persona__frame {
+  --cut: 26px;
+  position: absolute;
+  top: 132px;
+  bottom: 84px;
+  left: var(--side);
+  width: min(44vw, calc((100 * var(--svh, 1svh) - 216px) * 0.95));
+  overflow: hidden;
+  background: #E3D3C3;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.ka-persona__frame picture {
+  display: contents;
+}
+.ka-persona__frame > picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.ka-persona__pose {
+  position: absolute;
+  top: 13%;
+  left: 50%;
+  width: min(82%, calc((100 * var(--svh, 1svh) - 216px) * 0.72));
+  opacity: 0;
+  translate: -50% 0;
+}
+.ka-persona__pose:nth-of-type(1) {
+  opacity: 1;
+}
+.ka-persona__pose img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ka-persona__pose--seated {
+  top: auto;
+  bottom: 4%;
+  width: auto;
+  height: 82%;
+}
+.ka-persona__pose--seated img {
+  width: auto;
+  height: 100%;
+}
+.ka-persona .ka-persona__content {
+  right: var(--side);
+  left: auto;
+  width: min(34vw, 34rem);
+}
+.ka-persona .ka-focus__step h2 {
+  font-size: min(4.6vw, calc(10 * var(--svh, 1svh)), 84px);
+}
+
+.ka-devices--four {
+  margin-top: 0;
+}
+.ka-devices__visit {
+  margin: clamp(40px, calc(7 * var(--svh, 1svh)), 70px) 0 0 !important;
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .ka-devices--four .ka-devices__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(24px, 3.4vw, 64px);
+  }
+  .ka-devices--four h3 {
+    font-size: min(1.9vw, 30px);
+  }
+}
+@media (max-width: 1023px), (orientation: portrait) {
+  .ka-persona__frame {
+    top: 126px;
+    right: clamp(16px, 6vw, 60px);
+    bottom: auto;
+    left: clamp(16px, 6vw, 60px);
+    width: auto;
+    height: calc(100 * var(--svh, 1svh) - 126px - var(--words, 300px) - 98px);
+  }
+  .ka-persona__pose {
+    top: 9%;
+    width: min(84%, calc((100 * var(--svh, 1svh) - 224px - var(--words, 300px)) * 0.78));
+  }
+  .ka-persona__pose--seated {
+    top: auto;
+    width: auto;
+  }
+  .ka-persona .ka-persona__content {
+    right: clamp(32px, 9vw, 80px);
+    left: clamp(32px, 9vw, 80px);
+    width: auto;
+  }
+  .ka-persona .ka-focus__step h2 {
+    font-size: min(7.6vw, calc(6 * var(--svh, 1svh)), 60px);
+  }
+}
+.calm .ka-persona {
+  height: auto;
+}
+.calm .ka-persona__screen {
+  position: relative;
+  height: auto;
+  display: grid;
+  gap: 40px;
+  padding: 60px clamp(16px, 8vw, 150px);
+}
+.calm .ka-persona__frame {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  width: 100%;
+  height: auto;
+  padding: 4% 2% 0;
+}
+.calm .ka-persona__frame > picture {
+  display: none;
+}
+.calm .ka-persona__pose {
+  position: static;
+  display: none;
+  width: 100%;
+  height: auto;
+  opacity: 1 !important;
+  translate: none;
+}
+.calm .ka-persona__pose:is([data-step="0"]:nth-of-type(1), [data-step="1"]:nth-of-type(5), [data-step="2"]) {
+  display: block;
+}
+.calm .ka-persona__pose img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.calm .ka-persona .ka-persona__content {
+  right: auto;
+  left: auto;
+  width: auto;
+  max-width: none;
+}
+@media (min-width: 1024px) {
+  .calm .ka-persona .ka-focus__steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .calm .ka-persona .ka-focus__step h2 {
+    font-size: min(3vw, 44px);
+  }
+}
+
+/* effects off: the <source> tags must not take a place in the grid */
+.ka-compare__pair source {
+  display: none;
+}
+[lang="en"].calm .ka-compare .ka-compare__pair::before,
+[lang="en"] .calm .ka-compare .ka-compare__pair::before {
+  content: "Before";
+}
+[lang="en"].calm .ka-compare .ka-compare__pair::after,
+[lang="en"] .calm .ka-compare .ka-compare__pair::after {
+  content: "After";
+}
