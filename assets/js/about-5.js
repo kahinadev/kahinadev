@@ -17,6 +17,7 @@
     const source = text.textContent.trim().replace(/[ \n]+/g, " ");
     text.innerHTML = `<b class="sr">${source}</b>`;
     text.querySelector("b").textContent = source;
+    let introduced = false;
     const words = source.split(" ").map((word) => {
         const span = document.createElement("span");
         span.setAttribute("aria-hidden", "true");
@@ -27,7 +28,7 @@
             keys.splice(key, 1); // only the first time the word appears
         }
         text.append(span, " ");
-        if (word === "Kahina.") text.append(document.createElement("br")); // her name stays alone on the first line
+        if (!introduced && word.endsWith(".")) { text.append(document.createElement("br")); introduced = true; } // her name and her job stay together
         return span;
     });
 

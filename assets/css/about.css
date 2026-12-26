@@ -239,3 +239,8 @@
   transform: none;
   transition: none;
 }
+
+/* a word never breaks in the middle, front-end included */
+.ka-about__text span {
+  white-space: nowrap;
+}
