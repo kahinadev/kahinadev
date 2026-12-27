@@ -1,6 +1,8 @@
 // Receives the message of the contact form and sends it by email with Resend.
 // The address and the key stay in the Vercel settings (CONTACT_EMAIL, RESEND_API_KEY) : never here.
 
+const design = require("./_mail.js");
+
 const LIMITS = { name: 80, email: 160, message: 4000 };
 const EMAIL = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
 const PERIOD = 10 * 60 * 1000;
@@ -55,6 +57,7 @@ module.exports = async (req, res) => {
                 to: [CONTACT_EMAIL.trim()],
                 reply_to: email,
                 subject: `Portfolio : message de ${name}`,
+                html: design({ name, email, message, english: body.lang === "en" }),
                 text: `${message}\n\n${name}\n${email}\n\nEnvoyé depuis kahinadev.com. Pour répondre, cliquez simplement sur « Répondre ».`,
             }),
             signal: AbortSignal.timeout(8000),
