@@ -79,6 +79,11 @@
   margin: 0;
   letter-spacing: 0;
 }
+.ka-letter__required {
+  font-size: calc(16px * var(--text-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+}
 .ka-letter__field label {
   display: block;
   margin-bottom: 8px;
@@ -170,7 +175,7 @@ textarea.ka-letter__input {
   .ka-letter__form {
     grid-template-columns: 1fr 1fr;
   }
-  .ka-letter__form > :nth-child(n + 3) {
+  .ka-letter__form > :not(:nth-child(2), :nth-child(3)) {
     grid-column: 1 / -1;
   }
 }
