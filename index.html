@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="assets/css/contact.css">
 <link rel="stylesheet" href="assets/css/footer.css">
 <link rel="stylesheet" href="assets/css/consent.css">
+<link rel="stylesheet" href="assets/css/letter.css">
 <style>
 @font-face{font-family:Iceberg;src:url(assets/fonts/iceberg-latin.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Exo 2";src:url(assets/fonts/exo2-latin.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -258,7 +259,7 @@ header{position:fixed;top:1.5rem;left:0;right:0;z-index:100;margin:0 clamp(16px,
       <li><a class="ka-contact__link" href="https://github.com/kahinadev" target="_blank" rel="noopener" aria-label="GitHub, nouvel onglet"><span class="sc">GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 19L19 5M7 5h12v12"/></svg></a></li>
     </ul>
     <p class="ka-contact__english" hidden></p>
-    <div class="ka-contact__mail"><p>Vous préférez m'écrire ?</p><a class="ka-button edge" href="https://forms.gle/LpVo3xrktwupDXf39r" target="_blank" rel="noopener">Envoyer un mail</a></div>
+    <div class="ka-contact__mail"><p>Vous préférez m'écrire ?</p><button class="ka-button edge" type="button" data-letter>Envoyer un mail</button></div>
   </div>
 </section>
 </main>
@@ -371,5 +372,6 @@ if(goto_){const jump=()=>scrollTo({top:goto_.getBoundingClientRect().top+scrollY
 </script>
 <script src="assets/js/menu-4.js"></script>
 <script src="assets/js/consent.js"></script>
+<script src="assets/js/letter.js"></script>
 </body>
 </html>

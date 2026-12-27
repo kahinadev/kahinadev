@@ -1,0 +1,213 @@
+// ===============================================
+// LETTER : the contact form, opened on the page
+// ===============================================
+.ka-letter {
+  box-sizing: border-box;
+  width: min(680px, 100vw - 32px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  overflow: visible;
+}
+.ka-letter[open] {
+  animation: ka-letter-in 450ms ease-out;
+}
+.ka-letter::backdrop {
+  background: rgba(8, 8, 8, 0.78);
+}
+.ka-letter__box.edge {
+  --cut: 26px;
+  position: relative;
+}
+.ka-letter__inner {
+  box-sizing: border-box;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: clamp(24px, 5vw, 44px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ka-letter__box.edge::before {
+  background: var(--bg);
+}
+.ka-letter__title {
+  margin: 0 48px clamp(18px, 3vw, 28px) 0;
+  outline: 0;
+  font-size: clamp(30px, 6vw, 54px);
+  line-height: 1;
+}
+.ka-letter__box.edge > .ka-letter__close {
+  position: absolute;
+  z-index: 2;
+  top: clamp(16px, 3.6vw, 34px);
+  right: clamp(14px, 3.6vw, 32px);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: color 300ms;
+}
+.ka-letter__close svg {
+  width: 24px;
+  height: 24px;
+}
+.ka-letter__close:hover {
+  color: var(--primary);
+}
+.ka-letter__close:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -4px;
+}
+.ka-letter__form {
+  display: grid;
+  gap: 16px 20px;
+  margin: 0;
+}
+.ka-letter__form[hidden], .ka-letter__thanks[hidden] {
+  display: none;
+}
+.ka-letter p {
+  margin: 0;
+  letter-spacing: 0;
+}
+.ka-letter__field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: calc(16px * var(--text-scale, 1));
+  font-weight: 700;
+}
+.ka-letter__input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--text) 55%, transparent);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--text) 5%, var(--bg));
+  color: var(--text);
+  font: 500 calc(17px * var(--text-scale, 1)) / 1.45 "Exo 2", sans-serif;
+  transition: border-color 300ms;
+}
+textarea.ka-letter__input {
+  min-height: 130px;
+  resize: vertical;
+}
+.ka-letter__input:hover, .ka-letter__input:focus {
+  border-color: var(--primary);
+}
+.ka-letter__input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 0;
+}
+.ka-letter__input[aria-invalid] {
+  border-color: var(--accent);
+}
+.ka-letter__error, .ka-letter__status.is-error {
+  color: var(--accent);
+  font-weight: 700;
+}
+.ka-letter__error {
+  display: block;
+  font-size: calc(15px * var(--text-scale, 1));
+  line-height: 1.4;
+}
+.ka-letter__error:not(:empty) {
+  margin-top: 6px;
+}
+.ka-letter__status {
+  font-size: calc(16px * var(--text-scale, 1));
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ka-letter__status:empty {
+  display: none;
+}
+.ka-letter__trap {
+  position: absolute;
+  left: -9999px;
+}
+.ka-letter__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.ka-letter__end p {
+  flex: 1 1 240px;
+  font-size: calc(14px * var(--text-scale, 1));
+  line-height: 1.45;
+}
+.ka-letter__end a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ka-letter .ka-button[aria-disabled] {
+  opacity: 0.5;
+  cursor: progress;
+}
+.ka-letter__thanks {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+.ka-letter__thanks p {
+  font-size: calc(19px * var(--text-scale, 1));
+  font-weight: 600;
+}
+@media (min-width: 640px) {
+  .ka-letter__form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ka-letter__form > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 639px) {
+  .ka-letter__end .ka-button {
+    width: 100%;
+  }
+}
+
+.ka-letter-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 300ms;
+}
+.ka-letter-link:hover {
+  color: var(--primary);
+}
+
+.calm .ka-letter[open] {
+  animation: none;
+}
+@keyframes ka-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ka-letter[open] {
+    animation: none;
+  }
+}
