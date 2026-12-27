@@ -216,26 +216,45 @@
     padding: 100px 0 88px;
   }
   .ka-projects__all {
-    position: absolute;
-    right: 16px;
-    bottom: 1rem;
-    margin: 0;
+    margin-top: 28px;
   }
-  .ka-projects__all .ka-button.edge {
-    width: calc(104px * var(--text-scale, 1) + 24px);
-    padding: 0 12px;
-    line-height: 1.15;
-    text-wrap: balance;
+}
+@media (max-width: 767px) and (max-height: 779px) {
+  .ka-projects {
+    --card: max(150px, min(82vw, calc(100 * var(--svh, 1svh) - 358px - 86px * var(--text-scale, 1))));
+  }
+  .ka-projects__screen {
+    padding: 96px 0 82px;
+  }
+}
+@media (max-width: 767px) and (max-height: 640px) {
+  .ka-projects {
+    --card: max(150px, min(82vw, calc(100 * var(--svh, 1svh) - 316px - 86px * var(--text-scale, 1))));
+  }
+  .ka-projects__screen {
+    padding: 90px 0 74px;
+  }
+  .ka-projects__all {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 767px) and (max-height: 600px) {
+  .ka-projects {
+    --card: 140px;
+  }
+  .ka-projects__screen {
+    padding: 80px 0 78px;
+  }
+  .ka-projects__track {
+    margin-top: 14px;
+  }
+  .ka-projects__all {
+    margin-top: 12px;
   }
 }
 @media (max-width: 767px) and (min-height: 780px) {
   .ka-projects__all {
-    position: static;
     margin-top: 36px;
-  }
-  .ka-projects__all .ka-button.edge {
-    width: auto;
-    padding: 0 22px;
   }
 }
 @media (max-width: 767px) {

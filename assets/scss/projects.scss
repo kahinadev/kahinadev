@@ -189,21 +189,27 @@
         --card: min(82vw, calc(calc(100 * var(--svh, 1svh)) - 300px - 86px * var(--text-scale, 1)));
         --side: calc((100vw - var(--card)) / 2);
 
-        // The button sits under the cards, next to the system button
+        // The button sits right under the cards, centred
         &__screen { padding: 100px 0 88px; }
-
-        &__all {
-            position: absolute;
-            right: 16px;
-            bottom: 1rem;
-            margin: 0;
-
-            .ka-button.edge { width: calc(104px * var(--text-scale, 1) + 24px); padding: 0 12px; line-height: 1.15; text-wrap: balance; }
+        &__all { margin-top: 28px; }
+        // Short phones: smaller cards, so that the button stays above the system button
+        @media (max-height: 779px) {
+            --card: max(150px, min(82vw, calc(100 * var(--svh, 1svh) - 358px - 86px * var(--text-scale, 1))));
+            &__screen { padding: 96px 0 82px; }
         }
-
-        // Tall phones: there is room for it right under the cards
+        @media (max-height: 640px) {
+            --card: max(150px, min(82vw, calc(100 * var(--svh, 1svh) - 316px - 86px * var(--text-scale, 1))));
+            &__screen { padding: 90px 0 74px; }
+            &__all { margin-top: 16px; }
+        }
+        @media (max-height: 600px) {
+            --card: 140px;
+            &__screen { padding: 80px 0 78px; }
+            &__track { margin-top: 14px; }
+            &__all { margin-top: 12px; }
+        }
         @media (min-height: 780px) {
-            &__all { position: static; margin-top: 36px; .ka-button.edge { width: auto; padding: 0 22px; } }
+            &__all { margin-top: 36px; }
         }
         &__title { font-size: min(10.4vw, calc(9 * var(--svh, 1svh))); }
         &__infos { flex-direction: column; align-items: flex-start; }
