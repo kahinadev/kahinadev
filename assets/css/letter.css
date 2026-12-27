@@ -21,6 +21,7 @@
   position: relative;
 }
 .ka-letter__inner {
+  position: relative;
   box-sizing: border-box;
   max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
@@ -37,7 +38,7 @@
   font-size: clamp(30px, 6vw, 54px);
   line-height: 1;
 }
-.ka-letter__box.edge > .ka-letter__close {
+.ka-letter__close {
   position: absolute;
   z-index: 2;
   top: clamp(16px, 3.6vw, 34px);

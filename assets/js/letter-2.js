@@ -20,8 +20,8 @@
     dialog.className = "ka-letter";
     dialog.setAttribute("aria-labelledby", "letter-title");
     dialog.innerHTML = `<div class="ka-letter__box edge">
-        <button class="ka-letter__close" type="button" aria-label="${TEXT.close}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-        <div class="ka-letter__inner"><h2 class="ka-letter__title" id="letter-title" tabindex="-1">${title(TEXT.first, TEXT.last)}</h2>
+        <div class="ka-letter__inner"><button class="ka-letter__close" type="button" aria-label="${TEXT.close}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        <h2 class="ka-letter__title" id="letter-title" tabindex="-1">${title(TEXT.first, TEXT.last)}</h2>
         <form class="ka-letter__form" novalidate>
             <p class="ka-letter__required">${TEXT.required}</p>
             ${field("name", TEXT.name, "input", 'type="text" autocomplete="name" maxlength="80"')}
